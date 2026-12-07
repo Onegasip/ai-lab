@@ -1,0 +1,16 @@
+# clasp 로그인 정보 (개인 인증 토큰이므로 절대 커밋하지 않음)
+.clasprc.json
+
+# Node 관련 (나중에 패키지를 쓰게 될 경우 대비)
+node_modules/
+npm-debug.log*
+
+# 운영체제·에디터가 만드는 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Claude Code 개인 설정
+.claude/settings.local.json

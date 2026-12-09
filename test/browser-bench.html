@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>브라우저 모델 측정 (WASM / WebGPU)</title>
+  <style>
+    /* 화면 기본 모양 */
+    body { font-family: system-ui, "Malgun Gothic", sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    fieldset { border: 1px solid #ccc; border-radius: 8px; margin-bottom: 1rem; }
+    label { margin-right: 1rem; }
+    button { padding: .5rem 1rem; font-size: 1rem; margin-right: .5rem; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; margin-top: 1rem; }
+    th, td { border: 1px solid #ddd; padding: .35rem .5rem; text-align: left; vertical-align: top; }
+    th { background: #f3f3f3; }
+    #log { white-space: pre-wrap; background: #f7f7f5; padding: .75rem; border-radius: 6px; font-size: .85rem; min-height: 3rem; }
+    .warn { color: #b45309; }
+  </style>
+</head>
+<body>
+  <h1>브라우저 모델 측정</h1>
+  <p>크롬에서 모델을 실제로 받아 시간을 잽니다. <b>처음 측정</b>은 다운로드가 포함되고, 같은 모델을 <b>새로고침 후 다시 측정</b>하면 캐시 로딩 시간이 나옵니다.</p>
+
+  <!-- 1. 환경 정보 -->
+  <fieldset>
+    <legend>내 브라우저</legend>
+    <div id="envInfo">확인 중…</div>
+  </fieldset>
+
+  <!-- 2. 측정 설정 -->
+  <fieldset>
+    <legend>측정할 모델</legend>
+    <label>모델 <select id="model"></select></label>
+    <label>실행 장치
+      <select id="device">
+        <option value="wasm">WASM (CPU, 모든 PC)</option>
+        <option value="webgpu">WebGPU (그래픽 카드)</option>
+      </select>
+    </label>
+    <p>
+      <button id="run">측정 시작</button>
+      <button id="copy">결과 표 복사 (보고서에 붙여 넣기)</button>
+      <button id="clearCache">모델 캐시 지우기</button>
+    </p>
+  </fieldset>
+
+  <div id="log"></div>
+
+  <!-- 3. 결과 표 -->
+  <table>
+    <thead>
+      <tr><th>모델</th><th>장치</th><th>받은 용량</th><th>로딩</th><th>1회 계산</th><th>20토큰</th><th>"오늘 점심으로" 상위 5개</th><th>오류</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script type="module">
+    // Transformers.js v3를 CDN에서 불러온다 (앱과 같은 방식)
+    import { AutoTokenizer, AutoModelForCausalLM, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+
+    // ── 측정할 후보 (Node 테스트 결과로 고른 모델 + 비교용) ──
+    const MODELS = [
+      { label: 'KoGPT2 q8 (Sunbyeolsa, 한국어)', id: 'Sunbyeolsa/kogpt2-ko-onnx', dtype: 'q8' },
+      { label: 'Gemma3 270M it q4f16', id: 'onnx-community/gemma-3-270m-it-ONNX', dtype: 'q4f16', ext: true },
+      { label: 'Gemma3 270M it q4', id: 'onnx-community/gemma-3-270m-it-ONNX', dtype: 'q4', ext: true },
+      { label: 'SmolLM2 135M q4 (영어)', id: 'onnx-community/SmolLM2-135M-ONNX', dtype: 'q4', ext: true },
+      { label: 'Qwen2.5 0.5B q4f16', id: 'onnx-community/Qwen2.5-0.5B', dtype: 'q4f16' },
+      { label: 'Qwen2.5 0.5B q8', id: 'onnx-community/Qwen2.5-0.5B', dtype: 'q8' },
+    ];
+    const $ = (id) => document.getElementById(id);
+    const log = (msg) => { $('log').textContent += msg + '\n'; };
+    const results = [];
+
+    // 모델 목록을 선택 상자에 채운다
+    MODELS.forEach((m, i) => $('model').add(new Option(m.label, i)));
+
+    // ── 1. 브라우저 환경 확인 (WebGPU 지원 여부, CPU 코어 수, 메모리) ──
+    async function checkEnv() {
+      const lines = [];
+      lines.push(`브라우저: ${navigator.userAgent.match(/Chrome\/[\d.]+/)?.[0] ?? navigator.userAgent}`);
+      lines.push(`CPU 코어 수: ${navigator.hardwareConcurrency ?? '알 수 없음'} | 메모리(대략): ${navigator.deviceMemory ?? '알 수 없음'}GB`);
+      if (!navigator.gpu) {
+        lines.push('<span class="warn">WebGPU: 지원 안 됨 (WASM만 가능)</span>');
+      } else {
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) lines.push('<span class="warn">WebGPU: 브라우저는 지원하지만 쓸 수 있는 그래픽 장치가 없음</span>');
+        else {
+          const info = adapter.info ?? {};
+          lines.push(`WebGPU: 사용 가능 (${[info.vendor, info.architecture, info.description].filter(Boolean).join(' / ') || '장치 정보 비공개'})`);
+          lines.push(`fp16 지원(shader-f16): ${adapter.features.has('shader-f16') ? '예' : '아니오 → q4f16 모델은 WebGPU에서 느리거나 안 될 수 있음'}`);
+        }
+      }
+      $('envInfo').innerHTML = lines.join('<br>');
+      return lines.join(' / ').replace(/<[^>]+>/g, '');
+    }
+    const envText = await checkEnv();
+
+    // 숫자 배열에서 가장 큰 k개의 [번호, 값]
+    function topK(arr, k) {
+      const idx = Array.from(arr.keys()).sort((a, b) => arr[b] - arr[a]).slice(0, k);
+      return idx.map((i) => [i, arr[i]]);
+    }
+
+    // ── 2. 측정 ──
+    $('run').onclick = async () => {
+      const m = MODELS[$('model').value];
+      const device = $('device').value;
+      const row = { model: m.label, device, mb: '-', loadMs: '-', forwardMs: '-', gen20: '-', top5: '-', error: '' };
+      $('run').disabled = true;
+      log(`\n▶ ${m.label} / ${device} 측정 시작`);
+      try {
+        // 받은 바이트 수를 파일별로 기록 (캐시에서 읽으면 다운로드가 아니므로 작게 나올 수 있음)
+        const loadedBytes = {};
+        const progress_callback = (p) => {
+          if (p.status === 'progress' && p.total) loadedBytes[p.file] = p.total;
+          if (p.status === 'done') log(`  파일 준비: ${p.file}`);
+        };
+        const t0 = performance.now();
+        const tok = await AutoTokenizer.from_pretrained(m.id, { progress_callback });
+        const model = await AutoModelForCausalLM.from_pretrained(m.id, {
+          dtype: m.dtype, device, progress_callback, ...(m.ext ? { use_external_data_format: true } : {}),
+        });
+        row.loadMs = Math.round(performance.now() - t0);
+        row.mb = (Object.values(loadedBytes).reduce((a, b) => a + b, 0) / 1e6).toFixed(1);
+        log(`  로딩 ${row.loadMs}ms (용량 ${row.mb}MB)`);
+
+        // 1회 계산: 워밍업 1번 후 3번 재서 가운데 값
+        const inputs = tok('오늘 점심으로');
+        await model(inputs);
+        const times = [];
+        let logits;
+        for (let i = 0; i < 3; i++) {
+          const t = performance.now();
+          logits = (await model(inputs)).logits;
+          times.push(performance.now() - t);
+        }
+        row.forwardMs = Math.round(times.sort((a, b) => a - b)[1]);
+
+        // 상위 5개 후보 (마지막 위치의 로짓 → 확률)
+        const [, seq, vocab] = logits.dims;
+        const last = Array.from(logits.data.slice((seq - 1) * vocab, seq * vocab), Number);
+        const max = Math.max(...last);
+        const exps = last.map((v) => Math.exp(v - max));
+        const sum = exps.reduce((a, b) => a + b, 0);
+        row.top5 = topK(exps, 5).map(([id, e]) => `${tok.decode([id])}(${(e / sum * 100).toFixed(1)}%)`).join(', ');
+
+        // 20토큰 이어 쓰기 시간
+        const t1 = performance.now();
+        await model.generate({ ...tok('옛날 옛적에'), max_new_tokens: 20, do_sample: false });
+        row.gen20 = Math.round(performance.now() - t1);
+        log(`  1회 계산 ${row.forwardMs}ms, 20토큰 ${row.gen20}ms`);
+        await model.dispose();
+      } catch (e) {
+        row.error = String(e?.message ?? e).slice(0, 200);
+        log(`  오류: ${row.error}`);
+      }
+      results.push(row);
+      $('rows').insertAdjacentHTML('beforeend',
+        `<tr><td>${row.model}</td><td>${row.device}</td><td>${row.mb}MB</td><td>${row.loadMs}ms</td><td>${row.forwardMs}ms</td><td>${row.gen20}ms</td><td>${row.top5}</td><td>${row.error}</td></tr>`);
+      $('run').disabled = false;
+    };
+
+    // ── 3. 결과를 마크다운 표로 복사 ──
+    $('copy').onclick = async () => {
+      const head = `환경: ${envText}\n\n| 모델 | 장치 | 받은 용량 | 로딩 | 1회 계산 | 20토큰 | 상위 5개 | 오류 |\n|---|---|---|---|---|---|---|---|\n`;
+      const body = results.map((r) => `| ${r.model} | ${r.device} | ${r.mb}MB | ${r.loadMs}ms | ${r.forwardMs}ms | ${r.gen20}ms | ${r.top5} | ${r.error} |`).join('\n');
+      await navigator.clipboard.writeText(head + body);
+      log('표를 복사했습니다. 보고서의 "크롬 측정 결과" 칸에 붙여 넣으세요.');
+    };
+
+    // ── 4. 캐시 지우기 (첫 로딩을 다시 재고 싶을 때) ──
+    $('clearCache').onclick = async () => {
+      await caches.delete('transformers-cache');
+      log('모델 캐시를 지웠습니다. 다음 측정은 다운로드부터 다시 합니다.');
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+== smollm2-135m-q4 (onnx-community/SmolLM2-135M-ONNX, q4)
+  첫 로딩 107337ms, 용량 184.2MB
+  캐시 로딩 1703ms
+  1회 계산 52ms
+  20토큰 299ms → 옛날 옛적에 다음 개금이당함
+획
+  "오늘 점심으로" → " 시"/Ġì(30.1%), " 보"/Ġë(26.1%), " 개"/Ġê(18.3%), " 풀"/Ġí(4.7%), "는"/ë(3.4%)
+  "옛날 옛적에" → " 있"/Ġì(32.8%), "서"/ì(21.8%), " 다"/Ġë(19.5%), " 가"/Ġê(8.6%), "가"/ê(5.9%)
+  "우리 반 친구들은" → " 자"/Ġì(37.2%), " 단"/Ġë(24.2%), " 간"/Ġê(14.1%), " 클"/Ġí(5.1%), " "/Ġ(4.2%)
+  "하늘이 갑자기" → "를"/ë(21.8%), "에"/ì(19.8%), " 있"/Ġì(18.0%), " 때"/Ġë(10.8%), "가"/ê(6.2%)
+저장: test/results/nextword-bench.json
+== smollm2-135m-q8 (onnx-community/SmolLM2-135M-ONNX, q8)
+  첫 로딩 81496ms, 용량 140MB
+  캐시 로딩 624ms
+  1회 계산 27ms
+  20토큰 614ms → 옛날 옛적에게 맞은 값이다.
+// 10
+  "오늘 점심으로" → " 이"/Ġì(24.1%), " "/Ġ(12.6%), " 바"/Ġë(10.9%), "\n"/Ċ(9.6%), " 개"/Ġê(5.1%)
+  "옛날 옛적에" → "서"/ì(23.5%), " 일"/Ġì(19.0%), "게"/ê(16.4%), " 날"/Ġë(14.2%), "도"/ë(9.4%)
+  "우리 반 친구들은" → " 이"/Ġì(40.2%), " 마"/Ġë(15.1%), " 같"/Ġê(13.2%), " 패"/Ġí(5.2%), "에"/ì(4.8%)
+  "하늘이 갑자기" → "로"/ë(26.2%), "에"/ì(19.9%), "가"/ê(9.4%), " 아"/Ġì(8.7%), "다"/ëĭ(6.0%)
+저장: test/results/nextword-bench.json
+== kogpt2-sunbyeolsa-q8 (Sunbyeolsa/kogpt2-ko-onnx, q8)
+  첫 로딩 671ms, 용량 129.6MB
+  캐시 로딩 579ms
+  1회 계산 42ms
+  20토큰 592ms → 옛날 옛적에 그 유명한 '서동요' 가 있다.
+그런데 이 노래가 바로 서동요의 노래다.
+
+  "오늘 점심으로" → "삼"/▁삼(2.1%), "김"/▁김(2.0%), ""/▁(1.5%), "한"/▁한(1.5%), "먹"/▁먹(1.4%)
+  "옛날 옛적에" → "그"/▁그(1.5%), "있었던"/▁있었던(1.1%), ","/,(1.1%), ""/▁(1.0%), "\n"/
+(0.9%)
+  "우리 반 친구들은" → "모두"/▁모두(2.8%), "그"/▁그(2.2%), "다"/▁다(2.0%), "내가"/▁내가(1.6%), "이"/▁이(1.5%)
+  "하늘이 갑자기" → "내린"/▁내린(2.0%), "쏟아"/▁쏟아(1.9%), "내"/▁내(1.6%), "추"/▁추(1.4%), "내려"/▁내려(1.4%)
+저장: test/results/nextword-bench.json
+== kogpt2-coomind-q8 (coomind/kogpt2-base-v2-onnx, q8)
+  첫 로딩 100991ms, 용량 168.4MB
+  캐시 로딩 664ms
+  1회 계산 16ms
+  20토큰 259ms → 옛날 옛적에 그 유명한 '서동요' 가 있다.
+그런데 이 노래가 바로 서동요의 노래다.
+
+  "오늘 점심으로" → "삼"/▁삼(2.1%), "김"/▁김(2.0%), "먹"/▁먹(1.5%), "한"/▁한(1.5%), ""/▁(1.3%)
+  "옛날 옛적에" → "그"/▁그(1.5%), ","/,(1.1%), "있었던"/▁있었던(1.0%), "한"/▁한(0.9%), ""/▁(0.9%)
+  "우리 반 친구들은" → "모두"/▁모두(2.9%), "그"/▁그(2.1%), "다"/▁다(1.9%), "내가"/▁내가(1.5%), "이"/▁이(1.4%)
+  "하늘이 갑자기" → "내린"/▁내린(2.0%), "쏟아"/▁쏟아(1.8%), "추"/▁추(1.7%), "내"/▁내(1.6%), "내려"/▁내려(1.4%)
+저장: test/results/nextword-bench.json
+== gemma3-270m-it-q4 (onnx-community/gemma-3-270m-it-ONNX, q4)
+  오류: Load model from C:\Users\y0402\Desktop\AI_lab\test\.cache\onnx-community\gemma-3-270m-it-ONNX\onnx\model_q4.onnx failed:This is an invalid model. In Node, ("/model/embed_tokens/Gather_Quant", GatherBlockQuantized, "com.microsoft", -1) : ("model_embed_tokens_weight_quant": tensor(uint8),"input_ids": tensor(int64),"model_embed_tokens_weight_scales": tensor(float),"model_embed_tokens_weight_zp": tensor(uint8),) -> ("/model/embed_tokens/Gather/output_0": tensor(float),) , Error Unrecognized attribut
+저장: test/results/nextword-bench.json
+== gemma3-270m-it-q4f16 (onnx-community/gemma-3-270m-it-ONNX, q4f16)
+  오류: Load model from C:\Users\y0402\Desktop\AI_lab\test\.cache\onnx-community\gemma-3-270m-it-ONNX\onnx\model_q4f16.onnx failed:This is an invalid model. In Node, ("/model/embed_tokens/Gather_Quant", GatherBlockQuantized, "com.microsoft", -1) : ("model_embed_tokens_weight_quant": tensor(uint8),"input_ids": tensor(int64),"model_embed_tokens_weight_scales": tensor(float16),"model_embed_tokens_weight_zp": tensor(uint8),) -> ("/model/embed_tokens/Gather/output_0": tensor(float16),) , Error Unrecognized a
+저장: test/results/nextword-bench.json
+== qwen2.5-0.5b-q4f16 (onnx-community/Qwen2.5-0.5B, q4f16)
+  첫 로딩 297102ms, 용량 490MB
+  캐시 로딩 2813ms
+  1회 계산 145ms
+  20토큰 2624ms → 옛날 옛적에 오른다 - 2019년 4월 3일
+이번 주
+  "오늘 점심으로" → "는"/ëĬĶ(8.4%), " 음"/ĠìĿ(3.7%), " 먹"/Ġë¨(3.0%), " 내"/ĠëĤ´(3.0%), " "/Ġ(2.8%)
+  "옛날 옛적에" → " 옮"/Ġìĺ(19.6%), " 오"/Ġìĺ¤(16.3%), " 남"/ĠëĤ¨(5.2%), " 가"/Ġê°Ģ(4.4%), " 대한"/ĠëĮĢíķľ(3.1%)
+  "우리 반 친구들은" → " "/Ġ(3.1%), " 어떻게"/Ġìĸ´ëĸ»ê²Į(2.7%), " 모두"/Ġëª¨ëĳĲ(1.5%), " 친"/Ġì¹(1.5%), " 뭐"/Ġë(1.5%)
+  "하늘이 갑자기" → " 뜨"/Ġë(7.1%), " 열"/ĠìĹ´(5.5%), " 사"/ĠìĤ¬(5.3%), " 내"/ĠëĤ´(5.0%), " 오"/Ġìĺ¤(2.0%)
+저장: test/results/nextword-bench.json
+== qwen2.5-0.5b-q8 (onnx-community/Qwen2.5-0.5B, q8)
+  첫 로딩 295747ms, 용량 519.1MB
+  캐시 로딩 2173ms
+  1회 계산 92ms
+  20토큰 1377ms → 옛날 옛적에 오는 이유 | 2019년 4월
+이번에는 "오늘
+  "오늘 점심으로" → " 키"/Ġí(5.1%), " "/Ġ(4.5%), " 주"/Ġì£¼(3.5%), " 기"/Ġê¸°(2.6%), " 점"/Ġìł(2.4%)
+  "옛날 옛적에" → " 오"/Ġìĺ¤(3.8%), " 옷"/Ġìĺ(3.8%), " 흠"/Ġí(3.5%), " 있는"/ĠìŀĪëĬĶ(3.1%), " 끝"/Ġë(2.5%)
+  "우리 반 친구들은" → " 희"/Ġí(3.0%), " 뉠"/Ġë(2.7%), " "/Ġ(1.8%), " 고"/Ġê³ł(1.3%), " 한"/Ġíķľ(1.2%)
+  "하늘이 갑자기" → "는"/ëĬĶ(14.9%), "기"/ê¸°(9.3%), " 햔"/Ġí(3.8%), "하는"/íķĺëĬĶ(2.6%), " 한"/Ġíķľ(2.3%)
+저장: test/results/nextword-bench.json
+== qwen2.5-0.5b-it-q4f16 (onnx-community/Qwen2.5-0.5B-Instruct, q4f16)
+  첫 로딩 286840ms, 용량 490MB
+  캐시 로딩 3331ms
+  1회 계산 902ms
+  20토큰 14137ms → 옛날 옛적에 대한 이야기 - 2019년 5월 3일
+2019
+  "오늘 점심으로" → " 음"/ĠìĿ(6.5%), " "/Ġ(4.8%), " 한"/Ġíķľ(3.5%), "는"/ëĬĶ(3.1%), " 빵"/Ġë(3.1%)
+  "옛날 옛적에" → " 대한"/ĠëĮĢíķľ(22.7%), " 가"/Ġê°Ģ(5.4%), " 오"/Ġìĺ¤(5.0%), " 기"/Ġê¸°(4.7%), " 있는"/ĠìŀĪëĬĶ(2.8%)
+  "우리 반 친구들은" → " 어떻게"/Ġìĸ´ëĸ»ê²Į(6.1%), " 모두"/Ġëª¨ëĳĲ(5.3%), " "/Ġ(4.5%), " 어떤"/Ġìĸ´ëĸ¤(2.5%), ","/,(2.0%)
+  "하늘이 갑자기" → " 빛"/Ġë(5.2%), " 사"/ĠìĤ¬(4.1%), " 바"/Ġë°Ķ(3.0%), " "/Ġ(2.0%), " 화"/ĠíĻ(1.9%)
+저장: test/results/nextword-bench.json
+== qwen2.5-0.5b-it-q8 (onnx-community/Qwen2.5-0.5B-Instruct, q8)
+  첫 로딩 307915ms, 용량 519.1MB
+  캐시 로딩 2811ms
+  1회 계산 275ms
+  20토큰 4464ms → 옛날 옛적에 가까운 거리 - 2019년 5월 3일
+작
+  "오늘 점심으로" → " 시작"/Ġìĭľìŀĳ(5.5%), " 햄"/Ġí(4.3%), " 가"/Ġê°Ģ(4.2%), "는"/ëĬĶ(2.7%), " 주"/Ġì£¼(2.1%)
+  "옛날 옛적에" → " 가"/Ġê°Ģ(10.9%), " 온"/Ġìĺ(8.4%), " 대한"/ĠëĮĢíķľ(5.1%), " 걸"/Ġê±¸(4.2%), " 있는"/ĠìŀĪëĬĶ(3.8%)
+  "우리 반 친구들은" → " 했"/Ġí(5.3%), " 대"/ĠëĮĢ(3.3%), " 한"/Ġíķľ(2.5%), " 그"/Ġê·¸(2.3%), " 외"/ĠìĻ(1.9%)
+  "하늘이 갑자기" → "의"/ìĿĺ(7.0%), "?"/?(5.0%), "로"/ë¡ľ(4.6%), " -"/Ġ-(4.0%), "적인"/ìłģìĿ¸(2.7%)
+저장: test/results/nextword-bench.json
+== qwen3-0.6b-q4f16 (onnx-community/Qwen3-0.6B-ONNX-OPT, q4f16)
+  오류: Load model from C:\Users\y0402\Desktop\AI_lab\test\.cache\onnx-community\Qwen3-0.6B-ONNX-OPT\onnx\model_q4f16.onnx failed:This is an invalid model. In Node, ("/model/embed_tokens/Gather_Quant", GatherBlockQuantized, "com.microsoft", -1) : ("model_embed_tokens_weight_quant": tensor(uint8),"input_ids": tensor(int64),"model_embed_tokens_weight_scales": tensor(float16),"model_embed_tokens_weight_zp": tensor(uint8),) -> ("/model/embed_tokens/Gather/output_0": tensor(float16),) , Error Unrecognized at
+저장: test/results/nextword-bench.json
+== 전체 완료

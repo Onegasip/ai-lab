@@ -1,0 +1,1342 @@
+{
+  "createdAt": "2026-12-09T12:17:02.431Z",
+  "sentences": [
+    "사랑해",
+    "I love you",
+    "안녕하세요 오늘은 AI를 배워요"
+  ],
+  "results": [
+    {
+      "id": "Xenova/gpt2",
+      "note": "비교 기준 (영어 위주)",
+      "loadMs": 95,
+      "download": {
+        "mb": 2.1,
+        "files": [
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "vocabSize": 50257,
+      "sentences": [
+        {
+          "text": "사랑해",
+          "count": 7,
+          "ids": [
+            168,
+            8955,
+            167,
+            252,
+            239,
+            47991,
+            112
+          ],
+          "raw": [
+            "ì",
+            "Ĥ¬",
+            "ë",
+            "ŀ",
+            "ĳ",
+            "íķ",
+            "´"
+          ],
+          "perToken": [
+            "�",
+            "��",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�"
+          ],
+          "brokenTokens": 7,
+          "readable": [
+            {
+              "text": "사",
+              "tokenCount": 2
+            },
+            {
+              "text": "랑",
+              "tokenCount": 3
+            },
+            {
+              "text": "해",
+              "tokenCount": 2
+            }
+          ],
+          "encodeMs": 4
+        },
+        {
+          "text": "I love you",
+          "count": 3,
+          "ids": [
+            40,
+            1842,
+            345
+          ],
+          "raw": [
+            "I",
+            "Ġlove",
+            "Ġyou"
+          ],
+          "perToken": [
+            "I",
+            " love",
+            " you"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "I",
+              "tokenCount": 1
+            },
+            {
+              "text": " love",
+              "tokenCount": 1
+            },
+            {
+              "text": " you",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 0
+        },
+        {
+          "text": "안녕하세요 오늘은 AI를 배워요",
+          "count": 35,
+          "ids": [
+            168,
+            243,
+            230,
+            167,
+            227,
+            243,
+            47991,
+            246,
+            168,
+            226,
+            116,
+            168,
+            248,
+            242,
+            23821,
+            246,
+            97,
+            167,
+            232,
+            246,
+            35975,
+            222,
+            9552,
+            167,
+            98,
+            120,
+            31619,
+            108,
+            108,
+            168,
+            249,
+            234,
+            168,
+            248,
+            242
+          ],
+          "raw": [
+            "ì",
+            "ķ",
+            "Ī",
+            "ë",
+            "ħ",
+            "ķ",
+            "íķ",
+            "ĺ",
+            "ì",
+            "Ħ",
+            "¸",
+            "ì",
+            "ļ",
+            "Ķ",
+            "Ġì",
+            "ĺ",
+            "¤",
+            "ë",
+            "Ĭ",
+            "ĺ",
+            "ìĿ",
+            "Ģ",
+            "ĠAI",
+            "ë",
+            "¥",
+            "¼",
+            "Ġë",
+            "°",
+            "°",
+            "ì",
+            "Ľ",
+            "Į",
+            "ì",
+            "ļ",
+            "Ķ"
+          ],
+          "perToken": [
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            " �",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            " AI",
+            "�",
+            "�",
+            "�",
+            " �",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�"
+          ],
+          "brokenTokens": 34,
+          "readable": [
+            {
+              "text": "안",
+              "tokenCount": 3
+            },
+            {
+              "text": "녕",
+              "tokenCount": 3
+            },
+            {
+              "text": "하",
+              "tokenCount": 2
+            },
+            {
+              "text": "세",
+              "tokenCount": 3
+            },
+            {
+              "text": "요",
+              "tokenCount": 3
+            },
+            {
+              "text": " 오",
+              "tokenCount": 3
+            },
+            {
+              "text": "늘",
+              "tokenCount": 3
+            },
+            {
+              "text": "은",
+              "tokenCount": 2
+            },
+            {
+              "text": " AI",
+              "tokenCount": 1
+            },
+            {
+              "text": "를",
+              "tokenCount": 3
+            },
+            {
+              "text": " 배",
+              "tokenCount": 3
+            },
+            {
+              "text": "워",
+              "tokenCount": 3
+            },
+            {
+              "text": "요",
+              "tokenCount": 3
+            }
+          ],
+          "encodeMs": 0
+        }
+      ]
+    },
+    {
+      "id": "onnx-community/Qwen2.5-0.5B",
+      "note": "Qwen2.5 계열",
+      "loadMs": 986,
+      "download": {
+        "mb": 7,
+        "files": [
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "vocabSize": 151665,
+      "sentences": [
+        {
+          "text": "사랑해",
+          "count": 3,
+          "ids": [
+            55054,
+            133738,
+            33883
+          ],
+          "raw": [
+            "ìĤ¬",
+            "ëŀĳ",
+            "íķ´"
+          ],
+          "perToken": [
+            "사",
+            "랑",
+            "해"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "사",
+              "tokenCount": 1
+            },
+            {
+              "text": "랑",
+              "tokenCount": 1
+            },
+            {
+              "text": "해",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 4
+        },
+        {
+          "text": "I love you",
+          "count": 3,
+          "ids": [
+            40,
+            2948,
+            498
+          ],
+          "raw": [
+            "I",
+            "Ġlove",
+            "Ġyou"
+          ],
+          "perToken": [
+            "I",
+            " love",
+            " you"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "I",
+              "tokenCount": 1
+            },
+            {
+              "text": " love",
+              "tokenCount": 1
+            },
+            {
+              "text": " you",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 0
+        },
+        {
+          "text": "안녕하세요 오늘은 AI를 배워요",
+          "count": 10,
+          "ids": [
+            126246,
+            144370,
+            91145,
+            133857,
+            33704,
+            15235,
+            18411,
+            73669,
+            130109,
+            35711
+          ],
+          "raw": [
+            "ìķĪ",
+            "ëħķ",
+            "íķĺìĦ¸ìļĶ",
+            "Ġìĺ¤ëĬĺ",
+            "ìĿĢ",
+            "ĠAI",
+            "ë¥¼",
+            "Ġë°°",
+            "ìĽĮ",
+            "ìļĶ"
+          ],
+          "perToken": [
+            "안",
+            "녕",
+            "하세요",
+            " 오늘",
+            "은",
+            " AI",
+            "를",
+            " 배",
+            "워",
+            "요"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "안",
+              "tokenCount": 1
+            },
+            {
+              "text": "녕",
+              "tokenCount": 1
+            },
+            {
+              "text": "하세요",
+              "tokenCount": 1
+            },
+            {
+              "text": " 오늘",
+              "tokenCount": 1
+            },
+            {
+              "text": "은",
+              "tokenCount": 1
+            },
+            {
+              "text": " AI",
+              "tokenCount": 1
+            },
+            {
+              "text": "를",
+              "tokenCount": 1
+            },
+            {
+              "text": " 배",
+              "tokenCount": 1
+            },
+            {
+              "text": "워",
+              "tokenCount": 1
+            },
+            {
+              "text": "요",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 0
+        }
+      ]
+    },
+    {
+      "id": "onnx-community/Qwen3-0.6B-ONNX",
+      "note": "Qwen3 계열",
+      "loadMs": 7058,
+      "download": {
+        "mb": 9.1,
+        "files": [
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "vocabSize": 151669,
+      "sentences": [
+        {
+          "text": "사랑해",
+          "count": 3,
+          "ids": [
+            55054,
+            133738,
+            33883
+          ],
+          "raw": [
+            "ìĤ¬",
+            "ëŀĳ",
+            "íķ´"
+          ],
+          "perToken": [
+            "사",
+            "랑",
+            "해"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "사",
+              "tokenCount": 1
+            },
+            {
+              "text": "랑",
+              "tokenCount": 1
+            },
+            {
+              "text": "해",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 0
+        },
+        {
+          "text": "I love you",
+          "count": 3,
+          "ids": [
+            40,
+            2948,
+            498
+          ],
+          "raw": [
+            "I",
+            "Ġlove",
+            "Ġyou"
+          ],
+          "perToken": [
+            "I",
+            " love",
+            " you"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "I",
+              "tokenCount": 1
+            },
+            {
+              "text": " love",
+              "tokenCount": 1
+            },
+            {
+              "text": " you",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 0
+        },
+        {
+          "text": "안녕하세요 오늘은 AI를 배워요",
+          "count": 10,
+          "ids": [
+            126246,
+            144370,
+            91145,
+            133857,
+            33704,
+            15235,
+            18411,
+            73669,
+            130109,
+            35711
+          ],
+          "raw": [
+            "ìķĪ",
+            "ëħķ",
+            "íķĺìĦ¸ìļĶ",
+            "Ġìĺ¤ëĬĺ",
+            "ìĿĢ",
+            "ĠAI",
+            "ë¥¼",
+            "Ġë°°",
+            "ìĽĮ",
+            "ìļĶ"
+          ],
+          "perToken": [
+            "안",
+            "녕",
+            "하세요",
+            " 오늘",
+            "은",
+            " AI",
+            "를",
+            " 배",
+            "워",
+            "요"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "안",
+              "tokenCount": 1
+            },
+            {
+              "text": "녕",
+              "tokenCount": 1
+            },
+            {
+              "text": "하세요",
+              "tokenCount": 1
+            },
+            {
+              "text": " 오늘",
+              "tokenCount": 1
+            },
+            {
+              "text": "은",
+              "tokenCount": 1
+            },
+            {
+              "text": " AI",
+              "tokenCount": 1
+            },
+            {
+              "text": "를",
+              "tokenCount": 1
+            },
+            {
+              "text": " 배",
+              "tokenCount": 1
+            },
+            {
+              "text": "워",
+              "tokenCount": 1
+            },
+            {
+              "text": "요",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 2
+        }
+      ]
+    },
+    {
+      "id": "Sunbyeolsa/kogpt2-ko-onnx",
+      "note": "KoGPT2 (한국어 전용)",
+      "loadMs": 1224,
+      "download": {
+        "mb": 3.5,
+        "files": [
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "vocabSize": 51201,
+      "sentences": [
+        {
+          "text": "사랑해",
+          "count": 2,
+          "ids": [
+            10270,
+            8711
+          ],
+          "raw": [
+            "▁사랑",
+            "해"
+          ],
+          "perToken": [
+            "사랑",
+            "해"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "사랑",
+              "tokenCount": 1
+            },
+            {
+              "text": "해",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 0
+        },
+        {
+          "text": "I love you",
+          "count": 5,
+          "ids": [
+            10054,
+            13008,
+            37090,
+            19490,
+            15949
+          ],
+          "raw": [
+            "▁I",
+            "▁l",
+            "ove",
+            "▁y",
+            "ou"
+          ],
+          "perToken": [
+            "I",
+            "l",
+            "ove",
+            "y",
+            "ou"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "I",
+              "tokenCount": 1
+            },
+            {
+              "text": "l",
+              "tokenCount": 1
+            },
+            {
+              "text": "ove",
+              "tokenCount": 1
+            },
+            {
+              "text": "y",
+              "tokenCount": 1
+            },
+            {
+              "text": "ou",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 0
+        },
+        {
+          "text": "안녕하세요 오늘은 AI를 배워요",
+          "count": 11,
+          "ids": [
+            25906,
+            8702,
+            7801,
+            8084,
+            10070,
+            8135,
+            9772,
+            415,
+            7470,
+            23697,
+            8084
+          ],
+          "raw": [
+            "▁안녕",
+            "하",
+            "세",
+            "요",
+            "▁오늘",
+            "은",
+            "▁A",
+            "I",
+            "를",
+            "▁배워",
+            "요"
+          ],
+          "perToken": [
+            "안녕",
+            "하",
+            "세",
+            "요",
+            "오늘",
+            "은",
+            "A",
+            "I",
+            "를",
+            "배워",
+            "요"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "안녕",
+              "tokenCount": 1
+            },
+            {
+              "text": "하",
+              "tokenCount": 1
+            },
+            {
+              "text": "세",
+              "tokenCount": 1
+            },
+            {
+              "text": "요",
+              "tokenCount": 1
+            },
+            {
+              "text": "오늘",
+              "tokenCount": 1
+            },
+            {
+              "text": "은",
+              "tokenCount": 1
+            },
+            {
+              "text": "A",
+              "tokenCount": 1
+            },
+            {
+              "text": "I",
+              "tokenCount": 1
+            },
+            {
+              "text": "를",
+              "tokenCount": 1
+            },
+            {
+              "text": "배워",
+              "tokenCount": 1
+            },
+            {
+              "text": "요",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 0
+        }
+      ]
+    },
+    {
+      "id": "onnx-community/gemma-3-270m-it-ONNX",
+      "note": "Gemma 3 (다국어)",
+      "loadMs": 15852,
+      "download": {
+        "mb": 20.3,
+        "files": [
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "vocabSize": 262145,
+      "sentences": [
+        {
+          "text": "사랑해",
+          "count": 2,
+          "ids": [
+            150653,
+            237578
+          ],
+          "raw": [
+            "사랑",
+            "해"
+          ],
+          "perToken": [
+            "사랑",
+            "해"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "사랑",
+              "tokenCount": 1
+            },
+            {
+              "text": "해",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 0
+        },
+        {
+          "text": "I love you",
+          "count": 3,
+          "ids": [
+            236777,
+            2765,
+            611
+          ],
+          "raw": [
+            "I",
+            "▁love",
+            "▁you"
+          ],
+          "perToken": [
+            "I",
+            " love",
+            " you"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "I",
+              "tokenCount": 1
+            },
+            {
+              "text": " love",
+              "tokenCount": 1
+            },
+            {
+              "text": " you",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 0
+        },
+        {
+          "text": "안녕하세요 오늘은 AI를 배워요",
+          "count": 6,
+          "ids": [
+            61659,
+            59620,
+            12498,
+            237482,
+            217054,
+            237586
+          ],
+          "raw": [
+            "안녕하세요",
+            "▁오늘은",
+            "▁AI",
+            "를",
+            "▁배워",
+            "요"
+          ],
+          "perToken": [
+            "안녕하세요",
+            " 오늘은",
+            " AI",
+            "를",
+            " 배워",
+            "요"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "안녕하세요",
+              "tokenCount": 1
+            },
+            {
+              "text": " 오늘은",
+              "tokenCount": 1
+            },
+            {
+              "text": " AI",
+              "tokenCount": 1
+            },
+            {
+              "text": "를",
+              "tokenCount": 1
+            },
+            {
+              "text": " 배워",
+              "tokenCount": 1
+            },
+            {
+              "text": "요",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 0
+        }
+      ]
+    },
+    {
+      "id": "onnx-community/SmolLM2-135M-ONNX",
+      "note": "SmolLM2 (영어 위주)",
+      "loadMs": 706,
+      "download": {
+        "mb": 2.1,
+        "files": [
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "vocabSize": 49152,
+      "sentences": [
+        {
+          "text": "사랑해",
+          "count": 7,
+          "ids": [
+            183,
+            11099,
+            182,
+            248,
+            235,
+            33085,
+            129
+          ],
+          "raw": [
+            "ì",
+            "Ĥ¬",
+            "ë",
+            "ŀ",
+            "ĳ",
+            "íķ",
+            "´"
+          ],
+          "perToken": [
+            "�",
+            "��",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�"
+          ],
+          "brokenTokens": 7,
+          "readable": [
+            {
+              "text": "사",
+              "tokenCount": 2
+            },
+            {
+              "text": "랑",
+              "tokenCount": 3
+            },
+            {
+              "text": "해",
+              "tokenCount": 2
+            }
+          ],
+          "encodeMs": 4
+        },
+        {
+          "text": "I love you",
+          "count": 3,
+          "ids": [
+            57,
+            2606,
+            346
+          ],
+          "raw": [
+            "I",
+            "Ġlove",
+            "Ġyou"
+          ],
+          "perToken": [
+            "I",
+            " love",
+            " you"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "I",
+              "tokenCount": 1
+            },
+            {
+              "text": " love",
+              "tokenCount": 1
+            },
+            {
+              "text": " you",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 1
+        },
+        {
+          "text": "안녕하세요 오늘은 AI를 배워요",
+          "count": 35,
+          "ids": [
+            183,
+            239,
+            226,
+            182,
+            223,
+            239,
+            33085,
+            242,
+            183,
+            222,
+            133,
+            183,
+            244,
+            238,
+            18601,
+            242,
+            114,
+            182,
+            228,
+            242,
+            26638,
+            218,
+            5646,
+            182,
+            115,
+            137,
+            25947,
+            125,
+            125,
+            183,
+            245,
+            230,
+            183,
+            244,
+            238
+          ],
+          "raw": [
+            "ì",
+            "ķ",
+            "Ī",
+            "ë",
+            "ħ",
+            "ķ",
+            "íķ",
+            "ĺ",
+            "ì",
+            "Ħ",
+            "¸",
+            "ì",
+            "ļ",
+            "Ķ",
+            "Ġì",
+            "ĺ",
+            "¤",
+            "ë",
+            "Ĭ",
+            "ĺ",
+            "ìĿ",
+            "Ģ",
+            "ĠAI",
+            "ë",
+            "¥",
+            "¼",
+            "Ġë",
+            "°",
+            "°",
+            "ì",
+            "Ľ",
+            "Į",
+            "ì",
+            "ļ",
+            "Ķ"
+          ],
+          "perToken": [
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            " �",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            " AI",
+            "�",
+            "�",
+            "�",
+            " �",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�"
+          ],
+          "brokenTokens": 34,
+          "readable": [
+            {
+              "text": "안",
+              "tokenCount": 3
+            },
+            {
+              "text": "녕",
+              "tokenCount": 3
+            },
+            {
+              "text": "하",
+              "tokenCount": 2
+            },
+            {
+              "text": "세",
+              "tokenCount": 3
+            },
+            {
+              "text": "요",
+              "tokenCount": 3
+            },
+            {
+              "text": " 오",
+              "tokenCount": 3
+            },
+            {
+              "text": "늘",
+              "tokenCount": 3
+            },
+            {
+              "text": "은",
+              "tokenCount": 2
+            },
+            {
+              "text": " AI",
+              "tokenCount": 1
+            },
+            {
+              "text": "를",
+              "tokenCount": 3
+            },
+            {
+              "text": " 배",
+              "tokenCount": 3
+            },
+            {
+              "text": "워",
+              "tokenCount": 3
+            },
+            {
+              "text": "요",
+              "tokenCount": 3
+            }
+          ],
+          "encodeMs": 0
+        }
+      ]
+    },
+    {
+      "id": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+      "note": "임베딩용 (SentencePiece)",
+      "loadMs": 16258,
+      "download": {
+        "mb": 17.1,
+        "files": [
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "vocabSize": 250002,
+      "sentences": [
+        {
+          "text": "사랑해",
+          "count": 2,
+          "ids": [
+            40434,
+            1963
+          ],
+          "raw": [
+            "▁사랑",
+            "해"
+          ],
+          "perToken": [
+            "사랑",
+            "해"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "사랑",
+              "tokenCount": 1
+            },
+            {
+              "text": "해",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 1
+        },
+        {
+          "text": "I love you",
+          "count": 3,
+          "ids": [
+            87,
+            5161,
+            398
+          ],
+          "raw": [
+            "▁I",
+            "▁love",
+            "▁you"
+          ],
+          "perToken": [
+            "I",
+            "love",
+            "you"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "I",
+              "tokenCount": 1
+            },
+            {
+              "text": "love",
+              "tokenCount": 1
+            },
+            {
+              "text": "you",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 0
+        },
+        {
+          "text": "안녕하세요 오늘은 AI를 배워요",
+          "count": 7,
+          "ids": [
+            107687,
+            191570,
+            38730,
+            688,
+            16493,
+            11529,
+            5144
+          ],
+          "raw": [
+            "▁안녕하세요",
+            "▁오늘은",
+            "▁AI",
+            "를",
+            "▁배",
+            "워",
+            "요"
+          ],
+          "perToken": [
+            "안녕하세요",
+            "오늘은",
+            "AI",
+            "를",
+            "배",
+            "워",
+            "요"
+          ],
+          "brokenTokens": 0,
+          "readable": [
+            {
+              "text": "안녕하세요",
+              "tokenCount": 1
+            },
+            {
+              "text": "오늘은",
+              "tokenCount": 1
+            },
+            {
+              "text": "AI",
+              "tokenCount": 1
+            },
+            {
+              "text": "를",
+              "tokenCount": 1
+            },
+            {
+              "text": "배",
+              "tokenCount": 1
+            },
+            {
+              "text": "워",
+              "tokenCount": 1
+            },
+            {
+              "text": "요",
+              "tokenCount": 1
+            }
+          ],
+          "encodeMs": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ai-lab-model-test",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI의 대화법: 브라우저용 AI 모델 비교 테스트 (Node에서 실행, 배포하지 않음)",
+  "type": "module",
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1"
+  },
+  "overrides": {
+    "onnxruntime-node": "1.23.2"
+  }
+}

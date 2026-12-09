@@ -1,0 +1,1125 @@
+{
+  "results": {
+    "smollm2-135m-q4": {
+      "key": "smollm2-135m-q4",
+      "id": "onnx-community/SmolLM2-135M-ONNX",
+      "dtype": "q4",
+      "ext": true,
+      "kind": "base",
+      "measuredAt": "2026-12-09T12:57:38.887Z",
+      "firstLoadMs": 1111,
+      "download": {
+        "mb": 184.2,
+        "files": [
+          "config.json",
+          "generation_config.json",
+          "onnx/model_q4.onnx",
+          "onnx/model_q4.onnx_data",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "cacheLoadMs": 897,
+      "forwardMs": 32,
+      "generate20": {
+        "ms": 352,
+        "tokensPerSec": 56.8,
+        "text": "옛날 옛적에 다음 개금이당함\n획"
+      },
+      "top5": {
+        "오늘 점심으로": [
+          {
+            "token": " �",
+            "raw": "Ġì",
+            "prob": 0.301,
+            "completed": " 시",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġë",
+            "prob": 0.2614,
+            "completed": " 보",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġê",
+            "prob": 0.1827,
+            "completed": " 개",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġí",
+            "prob": 0.0465,
+            "completed": " 풀",
+            "brokenAlone": true
+          },
+          {
+            "token": "�",
+            "raw": "ë",
+            "prob": 0.0342,
+            "completed": "는",
+            "brokenAlone": true
+          }
+        ],
+        "옛날 옛적에": [
+          {
+            "token": " �",
+            "raw": "Ġì",
+            "prob": 0.3283,
+            "completed": " 있",
+            "brokenAlone": true
+          },
+          {
+            "token": "�",
+            "raw": "ì",
+            "prob": 0.218,
+            "completed": "서",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġë",
+            "prob": 0.1948,
+            "completed": " 다",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġê",
+            "prob": 0.086,
+            "completed": " 가",
+            "brokenAlone": true
+          },
+          {
+            "token": "�",
+            "raw": "ê",
+            "prob": 0.0595,
+            "completed": "가",
+            "brokenAlone": true
+          }
+        ],
+        "우리 반 친구들은": [
+          {
+            "token": " �",
+            "raw": "Ġì",
+            "prob": 0.3716,
+            "completed": " 자",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġë",
+            "prob": 0.2417,
+            "completed": " 단",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġê",
+            "prob": 0.1405,
+            "completed": " 간",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġí",
+            "prob": 0.0505,
+            "completed": " 클",
+            "brokenAlone": true
+          },
+          {
+            "token": " ",
+            "raw": "Ġ",
+            "prob": 0.0417
+          }
+        ],
+        "하늘이 갑자기": [
+          {
+            "token": "�",
+            "raw": "ë",
+            "prob": 0.2178,
+            "completed": "를",
+            "brokenAlone": true
+          },
+          {
+            "token": "�",
+            "raw": "ì",
+            "prob": 0.1977,
+            "completed": "에",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġì",
+            "prob": 0.1803,
+            "completed": " 있",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġë",
+            "prob": 0.1077,
+            "completed": " 때",
+            "brokenAlone": true
+          },
+          {
+            "token": "�",
+            "raw": "ê",
+            "prob": 0.0622,
+            "completed": "가",
+            "brokenAlone": true
+          }
+        ]
+      },
+      "memoryMB": 168
+    },
+    "smollm2-135m-q8": {
+      "key": "smollm2-135m-q8",
+      "id": "onnx-community/SmolLM2-135M-ONNX",
+      "dtype": "q8",
+      "ext": true,
+      "kind": "base",
+      "measuredAt": "2026-12-09T12:57:58.000Z",
+      "firstLoadMs": 843,
+      "download": {
+        "mb": 140,
+        "files": [
+          "config.json",
+          "generation_config.json",
+          "onnx/model_quantized.onnx",
+          "onnx/model_quantized.onnx_data",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "cacheLoadMs": 579,
+      "forwardMs": 35,
+      "generate20": {
+        "ms": 397,
+        "tokensPerSec": 50.4,
+        "text": "옛날 옛적에게 맞은 값이다.\n// 10"
+      },
+      "top5": {
+        "오늘 점심으로": [
+          {
+            "token": " �",
+            "raw": "Ġì",
+            "prob": 0.241,
+            "completed": " 이",
+            "brokenAlone": true
+          },
+          {
+            "token": " ",
+            "raw": "Ġ",
+            "prob": 0.1258
+          },
+          {
+            "token": " �",
+            "raw": "Ġë",
+            "prob": 0.1093,
+            "completed": " 바",
+            "brokenAlone": true
+          },
+          {
+            "token": "\n",
+            "raw": "Ċ",
+            "prob": 0.0958
+          },
+          {
+            "token": " �",
+            "raw": "Ġê",
+            "prob": 0.0508,
+            "completed": " 개",
+            "brokenAlone": true
+          }
+        ],
+        "옛날 옛적에": [
+          {
+            "token": "�",
+            "raw": "ì",
+            "prob": 0.2354,
+            "completed": "서",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġì",
+            "prob": 0.1901,
+            "completed": " 일",
+            "brokenAlone": true
+          },
+          {
+            "token": "�",
+            "raw": "ê",
+            "prob": 0.1637,
+            "completed": "게",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġë",
+            "prob": 0.1425,
+            "completed": " 날",
+            "brokenAlone": true
+          },
+          {
+            "token": "�",
+            "raw": "ë",
+            "prob": 0.0943,
+            "completed": "도",
+            "brokenAlone": true
+          }
+        ],
+        "우리 반 친구들은": [
+          {
+            "token": " �",
+            "raw": "Ġì",
+            "prob": 0.4023,
+            "completed": " 이",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġë",
+            "prob": 0.1512,
+            "completed": " 마",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġê",
+            "prob": 0.1319,
+            "completed": " 같",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġí",
+            "prob": 0.0522,
+            "completed": " 패",
+            "brokenAlone": true
+          },
+          {
+            "token": "�",
+            "raw": "ì",
+            "prob": 0.0481,
+            "completed": "에",
+            "brokenAlone": true
+          }
+        ],
+        "하늘이 갑자기": [
+          {
+            "token": "�",
+            "raw": "ë",
+            "prob": 0.2621,
+            "completed": "로",
+            "brokenAlone": true
+          },
+          {
+            "token": "�",
+            "raw": "ì",
+            "prob": 0.1992,
+            "completed": "에",
+            "brokenAlone": true
+          },
+          {
+            "token": "�",
+            "raw": "ê",
+            "prob": 0.0945,
+            "completed": "가",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġì",
+            "prob": 0.0867,
+            "completed": " 아",
+            "brokenAlone": true
+          },
+          {
+            "token": "�",
+            "raw": "ëĭ",
+            "prob": 0.0602,
+            "completed": "다",
+            "brokenAlone": true
+          }
+        ]
+      },
+      "memoryMB": 216
+    },
+    "kogpt2-sunbyeolsa-q8": {
+      "key": "kogpt2-sunbyeolsa-q8",
+      "id": "Sunbyeolsa/kogpt2-ko-onnx",
+      "dtype": "q8",
+      "kind": "base",
+      "measuredAt": "2026-12-09T12:58:05.536Z",
+      "firstLoadMs": 938,
+      "download": {
+        "mb": 129.6,
+        "files": [
+          "config.json",
+          "generation_config.json",
+          "onnx/model_quantized.onnx",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "cacheLoadMs": 679,
+      "forwardMs": 24,
+      "generate20": {
+        "ms": 541,
+        "tokensPerSec": 37,
+        "text": "옛날 옛적에 그 유명한 '서동요' 가 있다.\n그런데 이 노래가 바로 서동요의 노래다.\n"
+      },
+      "top5": {
+        "오늘 점심으로": [
+          {
+            "token": "삼",
+            "raw": "▁삼",
+            "prob": 0.0208
+          },
+          {
+            "token": "김",
+            "raw": "▁김",
+            "prob": 0.0199
+          },
+          {
+            "token": "",
+            "raw": "▁",
+            "prob": 0.0151
+          },
+          {
+            "token": "한",
+            "raw": "▁한",
+            "prob": 0.0147
+          },
+          {
+            "token": "먹",
+            "raw": "▁먹",
+            "prob": 0.0142
+          }
+        ],
+        "옛날 옛적에": [
+          {
+            "token": "그",
+            "raw": "▁그",
+            "prob": 0.0153
+          },
+          {
+            "token": "있었던",
+            "raw": "▁있었던",
+            "prob": 0.011
+          },
+          {
+            "token": ",",
+            "raw": ",",
+            "prob": 0.0108
+          },
+          {
+            "token": "",
+            "raw": "▁",
+            "prob": 0.0097
+          },
+          {
+            "token": "\n",
+            "raw": "\n",
+            "prob": 0.0093
+          }
+        ],
+        "우리 반 친구들은": [
+          {
+            "token": "모두",
+            "raw": "▁모두",
+            "prob": 0.0281
+          },
+          {
+            "token": "그",
+            "raw": "▁그",
+            "prob": 0.0217
+          },
+          {
+            "token": "다",
+            "raw": "▁다",
+            "prob": 0.0196
+          },
+          {
+            "token": "내가",
+            "raw": "▁내가",
+            "prob": 0.0157
+          },
+          {
+            "token": "이",
+            "raw": "▁이",
+            "prob": 0.0153
+          }
+        ],
+        "하늘이 갑자기": [
+          {
+            "token": "내린",
+            "raw": "▁내린",
+            "prob": 0.02
+          },
+          {
+            "token": "쏟아",
+            "raw": "▁쏟아",
+            "prob": 0.0192
+          },
+          {
+            "token": "내",
+            "raw": "▁내",
+            "prob": 0.0157
+          },
+          {
+            "token": "추",
+            "raw": "▁추",
+            "prob": 0.0142
+          },
+          {
+            "token": "내려",
+            "raw": "▁내려",
+            "prob": 0.0141
+          }
+        ]
+      },
+      "memoryMB": 188
+    },
+    "kogpt2-coomind-q8": {
+      "key": "kogpt2-coomind-q8",
+      "id": "coomind/kogpt2-base-v2-onnx",
+      "dtype": "q8",
+      "kind": "base",
+      "measuredAt": "2026-12-09T12:58:08.405Z",
+      "firstLoadMs": 820,
+      "download": {
+        "mb": 168.4,
+        "files": [
+          "config.json",
+          "generation_config.json",
+          "onnx/model_quantized.onnx",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "cacheLoadMs": 716,
+      "forwardMs": 25,
+      "generate20": {
+        "ms": 187,
+        "tokensPerSec": 107,
+        "text": "옛날 옛적에 그 유명한 '서동요' 가 있다.\n그런데 이 노래가 바로 서동요의 노래다.\n"
+      },
+      "top5": {
+        "오늘 점심으로": [
+          {
+            "token": "삼",
+            "raw": "▁삼",
+            "prob": 0.0207
+          },
+          {
+            "token": "김",
+            "raw": "▁김",
+            "prob": 0.0196
+          },
+          {
+            "token": "먹",
+            "raw": "▁먹",
+            "prob": 0.0147
+          },
+          {
+            "token": "한",
+            "raw": "▁한",
+            "prob": 0.0146
+          },
+          {
+            "token": "",
+            "raw": "▁",
+            "prob": 0.0129
+          }
+        ],
+        "옛날 옛적에": [
+          {
+            "token": "그",
+            "raw": "▁그",
+            "prob": 0.0153
+          },
+          {
+            "token": ",",
+            "raw": ",",
+            "prob": 0.0114
+          },
+          {
+            "token": "있었던",
+            "raw": "▁있었던",
+            "prob": 0.0099
+          },
+          {
+            "token": "한",
+            "raw": "▁한",
+            "prob": 0.0086
+          },
+          {
+            "token": "",
+            "raw": "▁",
+            "prob": 0.0085
+          }
+        ],
+        "우리 반 친구들은": [
+          {
+            "token": "모두",
+            "raw": "▁모두",
+            "prob": 0.0289
+          },
+          {
+            "token": "그",
+            "raw": "▁그",
+            "prob": 0.0206
+          },
+          {
+            "token": "다",
+            "raw": "▁다",
+            "prob": 0.019
+          },
+          {
+            "token": "내가",
+            "raw": "▁내가",
+            "prob": 0.0153
+          },
+          {
+            "token": "이",
+            "raw": "▁이",
+            "prob": 0.0143
+          }
+        ],
+        "하늘이 갑자기": [
+          {
+            "token": "내린",
+            "raw": "▁내린",
+            "prob": 0.0197
+          },
+          {
+            "token": "쏟아",
+            "raw": "▁쏟아",
+            "prob": 0.0185
+          },
+          {
+            "token": "추",
+            "raw": "▁추",
+            "prob": 0.0171
+          },
+          {
+            "token": "내",
+            "raw": "▁내",
+            "prob": 0.0159
+          },
+          {
+            "token": "내려",
+            "raw": "▁내려",
+            "prob": 0.0143
+          }
+        ]
+      },
+      "memoryMB": 212
+    },
+    "gemma3-270m-it-q4": {
+      "key": "gemma3-270m-it-q4",
+      "id": "onnx-community/gemma-3-270m-it-ONNX",
+      "dtype": "q4",
+      "ext": true,
+      "kind": "instruct",
+      "measuredAt": "2026-12-09T12:58:10.935Z",
+      "firstLoadMs": 1246,
+      "download": {
+        "mb": 343.5,
+        "files": [
+          "config.json",
+          "generation_config.json",
+          "onnx/model_q4.onnx",
+          "onnx/model_q4.onnx_data",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "cacheLoadMs": 1163,
+      "forwardMs": 55,
+      "generate20": {
+        "ms": 4884,
+        "tokensPerSec": 4.1,
+        "text": "옛날 옛적에  lloramak! (L'éric)\n\n[선택]\n**A.  "
+      },
+      "top5": {
+        "오늘 점심으로": [
+          {
+            "token": " ",
+            "raw": "▁",
+            "prob": 0.2275
+          },
+          {
+            "token": " 맛",
+            "raw": "▁맛",
+            "prob": 0.0701
+          },
+          {
+            "token": " 다",
+            "raw": "▁다",
+            "prob": 0.0609
+          },
+          {
+            "token": " 가는",
+            "raw": "▁가는",
+            "prob": 0.0449
+          },
+          {
+            "token": " 가",
+            "raw": "▁가",
+            "prob": 0.0412
+          }
+        ],
+        "옛날 옛적에": [
+          {
+            "token": " ",
+            "raw": "▁",
+            "prob": 0.6084
+          },
+          {
+            "token": " 웃",
+            "raw": "▁웃",
+            "prob": 0.0528
+          },
+          {
+            "token": " 희",
+            "raw": "▁희",
+            "prob": 0.0511
+          },
+          {
+            "token": " (",
+            "raw": "▁(",
+            "prob": 0.0308
+          },
+          {
+            "token": " 미",
+            "raw": "▁미",
+            "prob": 0.0251
+          }
+        ],
+        "우리 반 친구들은": [
+          {
+            "token": " ",
+            "raw": "▁",
+            "prob": 0.2129
+          },
+          {
+            "token": " 오랜",
+            "raw": "▁오랜",
+            "prob": 0.1503
+          },
+          {
+            "token": " 오늘",
+            "raw": "▁오늘",
+            "prob": 0.1064
+          },
+          {
+            "token": " 서로",
+            "raw": "▁서로",
+            "prob": 0.0657
+          },
+          {
+            "token": " 아주",
+            "raw": "▁아주",
+            "prob": 0.0616
+          }
+        ],
+        "하늘이 갑자기": [
+          {
+            "token": " ",
+            "raw": "▁",
+            "prob": 0.7193
+          },
+          {
+            "token": " 날",
+            "raw": "▁날",
+            "prob": 0.0423
+          },
+          {
+            "token": " 햇",
+            "raw": "▁햇",
+            "prob": 0.0195
+          },
+          {
+            "token": " 뜨",
+            "raw": "▁뜨",
+            "prob": 0.0158
+          },
+          {
+            "token": " 폭",
+            "raw": "▁폭",
+            "prob": 0.0147
+          }
+        ]
+      },
+      "memoryMB": 504
+    },
+    "gemma3-270m-it-q4f16": {
+      "key": "gemma3-270m-it-q4f16",
+      "id": "onnx-community/gemma-3-270m-it-ONNX",
+      "dtype": "q4f16",
+      "ext": true,
+      "kind": "instruct",
+      "measuredAt": "2026-12-09T12:58:22.980Z",
+      "firstLoadMs": 1558,
+      "download": {
+        "mb": 293.3,
+        "files": [
+          "config.json",
+          "generation_config.json",
+          "onnx/model_q4f16.onnx",
+          "onnx/model_q4f16.onnx_data",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "cacheLoadMs": 1272,
+      "error": "Tensor.data must be a typed array (4) for float16 tensors, but got typed array (11).",
+      "memoryMB": 733
+    },
+    "qwen2.5-0.5b-q4f16": {
+      "key": "qwen2.5-0.5b-q4f16",
+      "id": "onnx-community/Qwen2.5-0.5B",
+      "dtype": "q4f16",
+      "kind": "base",
+      "measuredAt": "2026-12-09T12:58:28.101Z",
+      "error": "Exception during initialization: E:\\_work\\1\\s\\onnxruntime\\core\\graph\\graph_utils.cc:30 onnxruntime::graph_utils::GetIndexFromName itr != node_args.end() was false. Attempting to get index by a name which does not exist:InsertedPrecisionFreeCast_/model/layers.1/input_layernorm/Constant_output_0for node: /model/layers.0/input_layernorm/Mul_1/SimplifiedLayerNormFusion/\n",
+      "memoryMB": 240
+    },
+    "qwen2.5-0.5b-q8": {
+      "key": "qwen2.5-0.5b-q8",
+      "id": "onnx-community/Qwen2.5-0.5B",
+      "dtype": "q8",
+      "kind": "base",
+      "measuredAt": "2026-12-09T12:58:37.225Z",
+      "firstLoadMs": 2353,
+      "download": {
+        "mb": 519.1,
+        "files": [
+          "config.json",
+          "generation_config.json",
+          "onnx/model_quantized.onnx",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "cacheLoadMs": 3482,
+      "forwardMs": 438,
+      "generate20": {
+        "ms": 6985,
+        "tokensPerSec": 2.9,
+        "text": "옛날 옛적에 오는 이유 | 2019년 4월\n이번에는 \"오늘"
+      },
+      "top5": {
+        "오늘 점심으로": [
+          {
+            "token": " �",
+            "raw": "Ġí",
+            "prob": 0.051,
+            "completed": " 키",
+            "brokenAlone": true
+          },
+          {
+            "token": " ",
+            "raw": "Ġ",
+            "prob": 0.0448
+          },
+          {
+            "token": " 주",
+            "raw": "Ġì£¼",
+            "prob": 0.0352
+          },
+          {
+            "token": " 기",
+            "raw": "Ġê¸°",
+            "prob": 0.0262
+          },
+          {
+            "token": " �",
+            "raw": "Ġìł",
+            "prob": 0.0243,
+            "completed": " 점",
+            "brokenAlone": true
+          }
+        ],
+        "옛날 옛적에": [
+          {
+            "token": " 오",
+            "raw": "Ġìĺ¤",
+            "prob": 0.0377
+          },
+          {
+            "token": " �",
+            "raw": "Ġìĺ",
+            "prob": 0.0376,
+            "completed": " 옷",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġí",
+            "prob": 0.0351,
+            "completed": " 흠",
+            "brokenAlone": true
+          },
+          {
+            "token": " 있는",
+            "raw": "ĠìŀĪëĬĶ",
+            "prob": 0.0314
+          },
+          {
+            "token": " �",
+            "raw": "Ġë",
+            "prob": 0.0254,
+            "completed": " 끝",
+            "brokenAlone": true
+          }
+        ],
+        "우리 반 친구들은": [
+          {
+            "token": " �",
+            "raw": "Ġí",
+            "prob": 0.03,
+            "completed": " 희",
+            "brokenAlone": true
+          },
+          {
+            "token": " �",
+            "raw": "Ġë",
+            "prob": 0.0273,
+            "completed": " 뉠",
+            "brokenAlone": true
+          },
+          {
+            "token": " ",
+            "raw": "Ġ",
+            "prob": 0.0182
+          },
+          {
+            "token": " 고",
+            "raw": "Ġê³ł",
+            "prob": 0.0129
+          },
+          {
+            "token": " 한",
+            "raw": "Ġíķľ",
+            "prob": 0.0121
+          }
+        ],
+        "하늘이 갑자기": [
+          {
+            "token": "는",
+            "raw": "ëĬĶ",
+            "prob": 0.1486
+          },
+          {
+            "token": "기",
+            "raw": "ê¸°",
+            "prob": 0.093
+          },
+          {
+            "token": " �",
+            "raw": "Ġí",
+            "prob": 0.0383,
+            "completed": " 햔",
+            "brokenAlone": true
+          },
+          {
+            "token": "하는",
+            "raw": "íķĺëĬĶ",
+            "prob": 0.026
+          },
+          {
+            "token": " 한",
+            "raw": "Ġíķľ",
+            "prob": 0.0232
+          }
+        ]
+      },
+      "memoryMB": 306
+    },
+    "qwen2.5-0.5b-it-q4f16": {
+      "key": "qwen2.5-0.5b-it-q4f16",
+      "id": "onnx-community/Qwen2.5-0.5B-Instruct",
+      "dtype": "q4f16",
+      "kind": "instruct",
+      "measuredAt": "2026-12-09T12:59:02.312Z",
+      "error": "Exception during initialization: E:\\_work\\1\\s\\onnxruntime\\core\\graph\\graph_utils.cc:30 onnxruntime::graph_utils::GetIndexFromName itr != node_args.end() was false. Attempting to get index by a name which does not exist:InsertedPrecisionFreeCast_/model/layers.1/input_layernorm/Constant_output_0for node: /model/layers.0/input_layernorm/Mul_1/SimplifiedLayerNormFusion/\n",
+      "memoryMB": 212
+    },
+    "qwen2.5-0.5b-it-q8": {
+      "key": "qwen2.5-0.5b-it-q8",
+      "id": "onnx-community/Qwen2.5-0.5B-Instruct",
+      "dtype": "q8",
+      "kind": "instruct",
+      "measuredAt": "2026-12-09T12:59:10.139Z",
+      "firstLoadMs": 2209,
+      "download": {
+        "mb": 519.1,
+        "files": [
+          "config.json",
+          "generation_config.json",
+          "onnx/model_quantized.onnx",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "cacheLoadMs": 3530,
+      "forwardMs": 386,
+      "generate20": {
+        "ms": 7453,
+        "tokensPerSec": 2.7,
+        "text": "옛날 옛적에 가까운 거리 - 2019년 5월 3일\n작"
+      },
+      "top5": {
+        "오늘 점심으로": [
+          {
+            "token": " 시작",
+            "raw": "Ġìĭľìŀĳ",
+            "prob": 0.0553
+          },
+          {
+            "token": " �",
+            "raw": "Ġí",
+            "prob": 0.0431,
+            "completed": " 햄",
+            "brokenAlone": true
+          },
+          {
+            "token": " 가",
+            "raw": "Ġê°Ģ",
+            "prob": 0.0421
+          },
+          {
+            "token": "는",
+            "raw": "ëĬĶ",
+            "prob": 0.0269
+          },
+          {
+            "token": " 주",
+            "raw": "Ġì£¼",
+            "prob": 0.0212
+          }
+        ],
+        "옛날 옛적에": [
+          {
+            "token": " 가",
+            "raw": "Ġê°Ģ",
+            "prob": 0.109
+          },
+          {
+            "token": " �",
+            "raw": "Ġìĺ",
+            "prob": 0.0844,
+            "completed": " 온",
+            "brokenAlone": true
+          },
+          {
+            "token": " 대한",
+            "raw": "ĠëĮĢíķľ",
+            "prob": 0.0509
+          },
+          {
+            "token": " 걸",
+            "raw": "Ġê±¸",
+            "prob": 0.0416
+          },
+          {
+            "token": " 있는",
+            "raw": "ĠìŀĪëĬĶ",
+            "prob": 0.0377
+          }
+        ],
+        "우리 반 친구들은": [
+          {
+            "token": " �",
+            "raw": "Ġí",
+            "prob": 0.0535,
+            "completed": " 했",
+            "brokenAlone": true
+          },
+          {
+            "token": " 대",
+            "raw": "ĠëĮĢ",
+            "prob": 0.0327
+          },
+          {
+            "token": " 한",
+            "raw": "Ġíķľ",
+            "prob": 0.0253
+          },
+          {
+            "token": " 그",
+            "raw": "Ġê·¸",
+            "prob": 0.0234
+          },
+          {
+            "token": " �",
+            "raw": "ĠìĻ",
+            "prob": 0.0191,
+            "completed": " 외",
+            "brokenAlone": true
+          }
+        ],
+        "하늘이 갑자기": [
+          {
+            "token": "의",
+            "raw": "ìĿĺ",
+            "prob": 0.0695
+          },
+          {
+            "token": "?",
+            "raw": "?",
+            "prob": 0.0502
+          },
+          {
+            "token": "로",
+            "raw": "ë¡ľ",
+            "prob": 0.0456
+          },
+          {
+            "token": " -",
+            "raw": "Ġ-",
+            "prob": 0.0398
+          },
+          {
+            "token": "적인",
+            "raw": "ìłģìĿ¸",
+            "prob": 0.0269
+          }
+        ]
+      },
+      "memoryMB": 301
+    },
+    "qwen3-0.6b-q4f16": {
+      "key": "qwen3-0.6b-q4f16",
+      "id": "onnx-community/Qwen3-0.6B-ONNX-OPT",
+      "dtype": "q4f16",
+      "ext": true,
+      "kind": "base+think",
+      "measuredAt": "2026-12-09T12:59:33.230Z",
+      "firstLoadMs": 1401,
+      "download": {
+        "mb": 364.6,
+        "files": [
+          "config.json",
+          "generation_config.json",
+          "onnx/model_q4f16.onnx",
+          "onnx/model_q4f16.onnx_data",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      "cacheLoadMs": 1129,
+      "error": "An error occurred during model execution: \"Missing the following inputs: num_logits_to_keep.",
+      "memoryMB": 716
+    }
+  },
+  "updatedAt": "2026-12-09T12:59:35.793Z"
+}

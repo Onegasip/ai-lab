@@ -122,14 +122,17 @@ npm run deploy:gas
 `file://`로 열면 모듈(`<script type="module">`) 로딩이 막힐 수 있으므로 로컬 서버로 엽니다.
 
 ```bash
+npm --prefix test install          # 처음 한 번: Node 테스트용 패키지 설치
+node test/01-tokenizer.mjs         # Node 측정 스크립트 (01~05, 자세한 건 test/model-test-report.md 7장)
+
 cd test
 python -m http.server 8000
-# 브라우저에서 http://localhost:8000/ai-model-test.html
+# 크롬에서 http://localhost:8000/browser-bench.html  (브라우저 속도·WebGPU 측정)
 ```
 
 ## 다음에 할 일
 
-- [ ] **단계 3: 모델 비교 테스트**
-  - `test/ai-model-test.html` 작성 (토크나이저 / 임베딩 / 다음 단어 예측 모델 비교)
-  - 측정: 다운로드 용량, 첫 로딩·캐시 로딩 시간, 1회 계산 시간, WebGPU vs WASM, 실제 출력, 오류
-  - `test/model-test-report.md`에 결과 정리 (WebGPU 측정은 크롬에서 직접 실행 → 결과 붙여 넣기 칸)
+- [x] **단계 3: 모델 비교 테스트** (2026-12-09 완료)
+  - Node 측정 스크립트 `test/01-tokenizer.mjs` ~ `test/05-export.mjs`, 크롬 측정 페이지 `test/browser-bench.html`
+  - 결과: `test/model-test-report.md` (추천: 다음 말·조각 KoGPT2 q8, 학생 1명당 약 154MB / 단어 지도 bge-m3 미리 계산)
+  - 시나리오용 결과: `test/results/app-data.json`, 요약 `test/results/scenario-summary.md`

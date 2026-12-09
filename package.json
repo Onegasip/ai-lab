@@ -1,0 +1,11 @@
+{
+  "name": "ai-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI의 대화법: docs/를 GitHub Pages와 Apps Script 두 곳에 배포하는 웹앱",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build:gas": "node scripts/build-gas.mjs",
+    "deploy:gas": "npm run build:gas && clasp push --force && clasp update-deployment AKfycbzqhzifq0i2Y99GHbOjcNRbU2_-3nhoT48yBS5XA25V5vUM9HfaiDYqGMiT5jpH29QROQ -d \"npm run deploy:gas\""
+  }
+}

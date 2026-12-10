@@ -30,7 +30,18 @@ function isAppsScript() {
  * - GitHub Pages·로컬: data/이름.json 파일을 상대 경로로 가져온다.
  * @param {string} name 확장자(.json)를 뺀 파일 이름
  */
-async function loadData(name) {
+const loadedData = new Map();
+function loadData(name) {
+  // 한 번 읽은 데이터는 기억해 둔다 (인터넷이 끊겨도 다시 볼 수 있게)
+  if (!loadedData.has(name)) {
+    const promise = readData(name);
+    loadedData.set(name, promise);
+    promise.catch(() => loadedData.delete(name));
+  }
+  return loadedData.get(name);
+}
+
+async function readData(name) {
   // 페이지 안에 끼워 넣은 데이터가 있으면 그것을 쓴다 (Apps Script)
   const embedded = document.getElementById(`data-${name}`);
   if (embedded) return JSON.parse(embedded.textContent);
@@ -72,6 +83,13 @@ function setText(el, text) {
   return el;
 }
 
+// 글자 조각을 화면에 보여 줄 때 쓰는 도우미
+// 토크나이저가 "ㅋ", "ㅠ"를 모양이 다른 옛 자모 글자로 바꾸므로, 화면에는 평소 쓰는 글자로 되돌려 보여 준다
+const CONSONANTS = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const normalJamo = (text) => text
+  .replace(/[\u1100-\u1112]/g, (ch) => CONSONANTS[ch.charCodeAt(0) - 0x1100])
+  .replace(/[\u1161-\u1175]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x1161 + 0x314f));
+
 // ── 화면 도우미 ──────────────────────────────────────
 // 태그와 클래스를 정해 요소를 만든다
 function make(tag, className = '', text = '') {
@@ -97,6 +115,67 @@ function reveal(el) {
   requestAnimationFrame(() => el.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' }));
 }
 
+/**
+ * 준비물(모델, 데이터)이 올 때까지 기다린다.
+ * 아직 덜 받았으면 box에 짧은 로딩 문구를 보여 주고, 실패하면 다시 시도 버튼을 보여 준다.
+ * @param {Element} box 문구를 보여 줄 곳
+ * @param {Function} load 준비물을 주는 함수 (Promise를 돌려준다)
+ * @param {string} message 로딩 문구
+ */
+async function waitFor(box, load, message) {
+  for (;;) {
+    let showing = null;
+    // 이미 받아 둔 경우에는 문구가 깜빡이지 않도록 조금 늦게 보여 준다
+    const timer = setTimeout(() => {
+      const text = setText(make('p', 'loading'), message);
+      box.replaceChildren(text);
+      reveal(box);
+      // 큰 모델을 받는 중이면 몇 %인지도 보여 준다
+      showing = setInterval(() => {
+        const percent = load === aiLab.model.languageModel ? aiLab.model.percent() : 0;
+        if (percent) setText(text, `${message} ${percent}%`);
+      }, 300);
+    }, 150);
+    try {
+      return await load();
+    } catch (e) {
+      console.warn('준비물을 받지 못했습니다.', e);
+      clearTimeout(timer);
+      clearInterval(showing);
+      await new Promise((retry) => {
+        box.replaceChildren(
+          make('p', 'loading', '준비물을 받지 못했어요. 인터넷 연결을 확인해 주세요.'),
+          makeButton('btn choice', '다시 해 보기', retry),
+        );
+        reveal(box);
+      });
+    } finally {
+      clearTimeout(timer);
+      clearInterval(showing);
+    }
+  }
+}
+
+// 그림은 한 번 받은 요소를 기억해 두고 다시 쓴다 (페이지를 넘겨도 깜빡이지 않고, 인터넷이 끊겨도 보인다)
+const images = new Map();
+function getImage(file) {
+  const old = images.get(file);
+  if (!old || (old.complete && !old.naturalWidth)) { // 처음이거나, 전에 받기에 실패한 그림
+    const img = make('img');
+    img.src = (isAppsScript() ? CONFIG.IMG_BASE_APPS_SCRIPT : CONFIG.IMG_BASE) + file;
+    images.set(file, img);
+  }
+  return images.get(file);
+}
+
+// 다음에 나올 그림과 데이터를 미리 받아 둔다
+function preloadAssets() {
+  for (const chapter of chapters) for (const page of chapter.pages) for (const b of page.blocks) {
+    for (const file of b.files ?? (b.file ? [b.file] : [])) getImage(file);
+  }
+  for (const name of ['wordmap', 'habits']) loadData(name).catch((e) => console.warn(e));
+}
+
 // ── 블록 그리기 ──────────────────────────────────────
 // 블록 함수는 (블록 데이터, setDone)을 받아 요소를 돌려준다.
 // 학생이 눌러야 하는 블록은 GATES에 있고, 끝나면 setDone(true)를 불러야 아래 내용이 나온다.
@@ -114,15 +193,16 @@ const BLOCKS = {
   image(b) {
     const box = make('figure', `picture ${b.size === 'small' ? 'picture-small' : ''}`);
     const desc = fillName(b.desc);
-    const img = make('img');
+    const img = getImage(b.file);
     img.alt = desc;
-    img.addEventListener('error', () => {
+    const showEmpty = () => {
       const empty = make('div', 'picture-empty');
       empty.append(make('strong', '', `img/${b.file}`), make('span', '', desc));
       box.replaceChildren(empty);
-    });
-    img.src = (isAppsScript() ? CONFIG.IMG_BASE_APPS_SCRIPT : CONFIG.IMG_BASE) + b.file;
+    };
     box.append(img);
+    if (img.complete && !img.naturalWidth) showEmpty(); // 이미 받기에 실패한 그림
+    else img.addEventListener('error', showEmpty, { once: true });
     return box;
   },
 
@@ -151,7 +231,8 @@ const BLOCKS = {
           other.classList.toggle('chosen', other === btn);
           other.setAttribute('aria-pressed', String(other === btn));
         }
-        after.replaceChildren(setText(make('p', 'reply'), opt.reply));
+        // 반응이 따로 없는 선택지도 있다 (다음 페이지에서 답을 보여 줄 때)
+        after.replaceChildren(...(opt.reply ? [setText(make('p', 'reply'), opt.reply)] : []));
         if (opt.options) {
           // 이어지는 선택지까지 골라야 끝난다
           setDone(false);
@@ -269,7 +350,10 @@ let moving = false;           // 페이지가 바뀌는 중인지 (버튼 두 �
 
 // 페이지를 떠날 때 실행할 일 (scenes.json의 onNext)
 const ACTIONS = {
-  preload: () => aiLab.model.preload(),
+  preload: () => {
+    preloadAssets();
+    aiLab.model.preload();
+  },
 };
 
 // 아직 만들지 않은 챕터에 보여 줄 페이지
@@ -345,8 +429,8 @@ async function go(target) {
 }
 
 // ── 시작 ─────────────────────────────────────────────
-// 다른 js 파일이 쓰는 기능을 올려 둔다
-Object.assign(aiLab, { CONFIG, isAppsScript, loadData, josa, fillName, setText, make, makeButton, wait, reducedMotion, reveal });
+// 다른 js 파일이 쓰는 기능을 올려 둔다. memory는 페이지를 넘겨도 기억할 것(학생이 고른 답)을 담는 곳
+Object.assign(aiLab, { CONFIG, isAppsScript, loadData, josa, fillName, setText, normalJamo, make, makeButton, wait, reducedMotion, reveal, waitFor, go, memory: {} });
 
 try {
   chapters = (await loadData('scenes')).chapters;

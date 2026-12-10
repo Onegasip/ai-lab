@@ -1,0 +1,51 @@
+/* widgets.css: 4~9장 체험 부품의 디자인. 색과 글꼴은 style.css의 :root 값을 쓴다 */
+
+/* ── 4장. 단어의 지도 ── */
+.map-box { width: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(0.3rem, 1vh, 0.7rem); }
+/* 지도는 남는 높이만큼 커지고, 공간이 부족하면 줄어든다 */
+.page > .map-box { flex: 1 1 0; min-height: 0; max-height: 60vh; }
+.map-box > * { flex: none; }
+.map-box > .map { position: relative; flex: 1 1 0; min-height: 9rem; width: 100%; border: var(--border) solid var(--ink); border-radius: 1.4rem; background: var(--panel); overflow: hidden; }
+.page > .map-box:has(.map-zoom) { flex: 0 1 46vh; }
+.map-box > .map-zoom { max-width: 34rem; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map line { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 1 6; stroke-linecap: round; }
+/* 단어 하나: 점과 글자 */
+.spot {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 0.1rem 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: none;
+  font-size: clamp(0.85rem, 0.8rem + 0.25vw, 1rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  animation: spot-in 0.4s calc(var(--order) * 15ms) ease backwards;
+  transition: left 0.3s, top 0.3s, opacity 0.2s, background-color 0.2s;
+}
+@keyframes spot-in { from { opacity: 0; scale: 0.4; } }
+button.spot { cursor: pointer; }
+button.spot:hover { background: var(--bg); }
+.spot-dot { flex: none; width: 0.75em; height: 0.75em; border: 2px solid var(--ink); border-radius: 50%; background: var(--color); }
+.spot.dim { opacity: 0.3; }
+.spot.linked { background: var(--bg); font-weight: bold; }
+.spot.focus { background: var(--accent); font-weight: bold; z-index: 1; }
+.map-zoom .spot { font-size: 1.15em; font-weight: bold; background: var(--panel); }
+/* 선 위에 적는 비슷한 정도 */
+.map-value { position: absolute; translate: -50% -50%; padding: 0 0.4em; border: 2px solid var(--ink); border-radius: 1em; background: var(--bg); font-size: 0.95em; line-height: 1.4; }
+.map-status { margin: 0; text-align: center; word-break: keep-all; line-height: 1.5; }
+.legend { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.9rem; color: var(--ink-soft); font-size: 0.9em; line-height: 1.4; }
+.legend-item::before { content: ""; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.3em; border: 2px solid var(--ink); border-radius: 50%; background: var(--color); }
+
+/* 숨은 단어 찾기 */
+.spot.nameless .spot-name { display: none; }
+.spot.nameless .spot-dot { opacity: 0.6; }
+.spot.secret { z-index: 1; padding-inline: 0.5rem; border: 2px solid var(--ink); background: var(--accent); font-weight: bold; }
+.spot.hot { background: #ff9c86; }
+.spot.warm { background: #ffdcae; }
+.spot.cold { background: #c7e0f8; }
+.hunt-input { flex: 1; min-width: 0; padding-right: 1.1em; }

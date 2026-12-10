@@ -9,12 +9,6 @@ const MAX_LENGTH = 30; // 학생이 입력할 수 있는 글자 수 (휴대폰�
 const COLORS = 6; // 조각 색 개수 (style.css의 --piece-1 ~ --piece-6)
 
 // ── 쪼개기 ───────────────────────────────────────────
-// 토크나이저가 "ㅋ", "ㅠ"를 모양이 다른 옛 자모 글자로 바꾸므로, 화면에는 평소 쓰는 글자로 되돌려 보여 준다
-const CONSONANTS = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
-const normalJamo = (text) => text
-  .replace(/[\u1100-\u1112]/g, (ch) => CONSONANTS[ch.charCodeAt(0) - 0x1100])
-  .replace(/[\u1161-\u1175]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x1161 + 0x314f));
-
 /**
  * 한국어 AI(KoGPT2): 조각마다 { text, id, gap }을 만든다.
  * 이 토크나이저는 띄어쓰기를 조각 앞의 "▁"로 표시한다. gap이 true면 앞에 띄어쓰기가 있다는 뜻.
@@ -24,7 +18,7 @@ function splitKorean(tok, sentence) {
   const raw = tok.model.convert_ids_to_tokens(ids);
   return ids.map((id, i) => {
     const gap = raw[i].startsWith('▁');
-    let text = normalJamo(raw[i].replace(/^▁/, ''));
+    let text = aiLab.normalJamo(raw[i].replace(/^▁/, ''));
     if (id === tok.model.unk_token_id) text = '?';  // AI가 모르는 글자 (그림 문자 등)
     else if (!text) text = '␣';                     // 띄어쓰기만 있는 조각
     return { text, id, gap: gap && i > 0 };
@@ -107,33 +101,6 @@ async function playSplit(rows) {
   await aiLab.wait(Math.min(count, 20) * 50 + 450);
 }
 
-// ── 토크나이저 기다리기 ──────────────────────────────
-// 아직 덜 받았으면 box에 짧은 로딩 문구를 보여 주고, 실패하면 다시 시도 버튼을 보여 준다
-async function waitForTokenizers(box) {
-  for (;;) {
-    // 이미 받아 둔 경우에는 문구가 깜빡이지 않도록 조금 늦게 보여 준다
-    const timer = setTimeout(() => {
-      box.replaceChildren(aiLab.setText(aiLab.make('p', 'loading'), '{AI:이/가} 쪼갤 준비를 하고 있어요…'));
-      aiLab.reveal(box);
-    }, 150);
-    try {
-      return await aiLab.model.tokenizers();
-    } catch (e) {
-      console.warn('토크나이저를 받지 못했습니다.', e);
-      clearTimeout(timer);
-      await new Promise((retry) => {
-        box.replaceChildren(
-          aiLab.make('p', 'loading', '준비물을 받지 못했어요. 인터넷 연결을 확인해 주세요.'),
-          aiLab.makeButton('btn choice', '다시 해 보기', retry),
-        );
-        aiLab.reveal(box);
-      });
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-}
-
 // ── 부품 1: 문장 쪼개기 ──────────────────────────────
 aiLab.widgets.tokenSplitter = (block, setDone) => {
   const box = aiLab.make('div', 'splitter');
@@ -169,7 +136,7 @@ aiLab.widgets.tokenSplitter = (block, setDone) => {
       return;
     }
     submit.disabled = true;
-    const { korean } = await waitForTokenizers(result);
+    const { korean } = await aiLab.waitFor(result, aiLab.model.tokenizers, '{AI:이/가} 쪼갤 준비를 하고 있어요…');
     const pieces = splitKorean(korean, sentence);
     const row = drawKorean(pieces, true);
     const count = aiLab.make('p', 'piece-count', `${pieces.length}조각`);
@@ -201,7 +168,7 @@ aiLab.widgets.tokenSplitter = (block, setDone) => {
 aiLab.widgets.tokenCompare = (block, setDone) => {
   const box = aiLab.make('div', 'compare-box');
   (async () => {
-    const { korean, english } = await waitForTokenizers(box);
+    const { korean, english } = await aiLab.waitFor(box, aiLab.model.tokenizers, '{AI:이/가} 쪼갤 준비를 하고 있어요…');
     const koreanPieces = splitKorean(korean, block.text);
     const englishGroups = splitEnglish(english, block.text);
     const sides = [

@@ -274,7 +274,79 @@
         }
       ]
     },
-    { "title": "다음 말 고르기", "pages": [] },
+    {
+      "title": "다음 말 고르기",
+      "pages": [
+        {
+          "id": "5-1",
+          "blocks": [
+            { "type": "image", "file": "ch5-question.png", "desc": "빈 서랍을 들여다보며 고개를 갸웃하는 {AI}" },
+            { "type": "text", "text": "**AI 머릿속에 정답 문장이 미리 들어 있을까요?**" },
+            {
+              "type": "choices",
+              "options": [
+                { "label": "들어 있을 것 같아요", "reply": "그럼 세상의 모든 질문에 대한 답을 다 넣어 뒀어야 할 텐데, 그게 가능할까요?" },
+                { "label": "아닐 것 같아요", "reply": "그럼 대답은 어디서 나오는 걸까요?" }
+              ]
+            }
+          ],
+          "next": "확인하기",
+          "onNext": "warmUpBattle"
+        },
+        {
+          "id": "5-2",
+          "blocks": [
+            { "type": "image", "file": "ch5-battle.png", "desc": "퀴즈 버튼을 사이에 두고 마주 앉은 학생과 {AI}" },
+            { "type": "text", "text": "AI가 하는 일은 생각보다 단순해요. **'다음에 올 말 맞히기'**를 계속 반복하는 거예요. 여러분도 {AI:과/와} 다음 말 맞히기 대결을 해 볼까요?" }
+          ],
+          "next": "대결 시작"
+        },
+        {
+          "id": "5-3",
+          "blocks": [
+            { "type": "image", "file": "ch5-battle.png", "size": "small", "desc": "퀴즈 버튼을 사이에 두고 마주 앉은 학생과 {AI}" },
+            {
+              "type": "widget", "name": "wordBattle",
+              "rounds": [
+                { "text": "강아지가 꼬리를", "hints": ["흔들며", "물고", "내리고"] },
+                { "text": "비가 와서 우산을", "hints": ["쓰고", "들고", "샀다"] },
+                { "text": "우리 반 친구들은", "hints": ["모두", "정말", "착하다"] },
+                { "text": "하늘이 갑자기", "hints": ["어두워졌다", "비가", "맑아졌다"] }
+              ]
+            }
+          ],
+          "next": "다음",
+          "onNext": "warmUpStory"
+        },
+        {
+          "id": "5-4",
+          "blocks": [
+            { "type": "image", "file": "ch5-chain.png", "size": "small", "desc": "블록을 하나씩 이어 붙여 긴 줄을 만드는 {AI}" },
+            { "type": "text", "text": "{AI:은/는} 왜 그 말을 1순위로 골랐을까요? 예시로 본 수많은 문장에서, 그 자리에 그 말이 가장 자주 왔기 때문이에요." },
+            { "type": "text", "text": "이번엔 **여러분이 {AI:이/가} 되어 보세요.** \"옛날 옛적에\"에서 시작해서, 후보 막대 하나를 누를 때마다 그 조각이 뒤에 붙고 새 후보가 나와요." }
+          ],
+          "next": "문장 만들기"
+        },
+        {
+          "id": "5-5",
+          "blocks": [
+            { "type": "image", "file": "ch5-chain.png", "size": "small", "desc": "블록을 하나씩 이어 붙여 긴 줄을 만드는 {AI}" },
+            { "type": "text", "text": "마음에 드는 후보를 눌러 문장을 완성해 보세요." },
+            { "type": "widget", "name": "wordChain", "start": "옛날 옛적에" }
+          ],
+          "next": "다음"
+        },
+        {
+          "id": "5-6",
+          "blocks": [
+            { "type": "image", "file": "ch5-wonder.png", "desc": "서로 다른 색 말풍선 세 개를 띄우고 놀란 {AI}" },
+            { "type": "text", "text": "AI가 대답을 만드는 방법도 이것과 같아요. 다음 말을 하나 고르고, 그 뒤에 또 하나를 고르고… 이걸 아주 빠르게 반복해요." },
+            { "type": "text", "text": "그런데 AI는 세상에 없던 이야기나 새로운 아이디어도 만들어 내죠. 예시로 본 글에서 배운 말만 골라 쓰는데, 어떻게 새로운 생각이 나올까요? 그리고 **같은 질문을 해도 왜 대답이 매번 다를까요?**" }
+          ],
+          "next": "비밀 풀러 가기"
+        }
+      ]
+    },
     { "title": "같은 질문, 다른 대답", "pages": [] },
     { "title": "AI의 말버릇", "pages": [] },
     { "title": "내 말은 어디서", "pages": [] },

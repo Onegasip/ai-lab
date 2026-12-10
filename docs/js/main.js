@@ -354,6 +354,9 @@ const ACTIONS = {
     preloadAssets();
     aiLab.model.preload();
   },
+  // 5장 대결과 6장에서 쓸 문장을 미리 계산해 둔다
+  warmUpBattle: () => aiLab.warmUp(['강아지가 꼬리를', '비가 와서 우산을', '우리 반 친구들은', '하늘이 갑자기']),
+  warmUpStory: () => aiLab.warmUp(['옛날 옛적에']),
 };
 
 // 아직 만들지 않은 챕터에 보여 줄 페이지

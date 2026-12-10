@@ -1,22 +1,298 @@
 /* style.css: 앱 전체의 디자인 */
 
-/* 페이지 기본 글꼴과 배경 */
+/* ── 바꾸기 쉬운 값 모음: 색, 글꼴, 간격은 여기만 고치면 전체가 바뀐다 ── */
+:root {
+  /* 색 */
+  --bg: #ffffff;            /* 페이지 배경 (그림 배경도 이 색으로 만든다) */
+  --ink: #2b2b2b;           /* 글자와 테두리 */
+  --ink-soft: #6b6b6b;      /* 덜 중요한 글자 */
+  --line-soft: #b5b5b5;     /* 그림 자리 점선 */
+  --accent: #ffd45c;        /* 고른 버튼, AI 말풍선 */
+  --panel: #f5f5f3;         /* 카드, 비교 상자 배경 */
+  --bar: #262626;           /* 아래쪽 챕터 띠 */
+  --bar-ink: #ffffff;       /* 챕터 동그라미 */
+  --focus: #2f7fd6;         /* 키보드로 고를 때 테두리 */
+  /* 조각 블록 색 6가지 */
+  --piece-1: #ffd45c;
+  --piece-2: #9fdcc4;
+  --piece-3: #ffb3a1;
+  --piece-4: #a9cff5;
+  --piece-5: #d7c2f2;
+  --piece-6: #cfe08a;
+
+  /* 글꼴과 글자 크기 */
+  --font: "Gowun Dodum", "Malgun Gothic", system-ui, sans-serif;
+  --size-text: clamp(1.125rem, 0.95rem + 0.6vw, 1.3rem);
+  --size-big: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  --size-title: clamp(2.75rem, 1.8rem + 4.5vw, 4.75rem);
+
+  /* 간격과 모양 */
+  --page-width: 44rem;      /* 글이 놓이는 최대 폭 */
+  --gap: clamp(1rem, 2.4vh, 1.6rem);
+  --border: 3px;
+  --press: 5px;             /* 버튼 두께 (누르면 이만큼 내려간다) */
+  --bar-height: 3.5rem;
+}
+
+* { box-sizing: border-box; }
+
+/* 화면 전체: 위는 장면(내용이 길면 스크롤), 아래는 챕터 띠 */
 body {
   margin: 0;
-  font-family: system-ui, "Malgun Gothic", sans-serif;
-  background: #f7f7f5;
-  color: #222;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--size-text);
+  line-height: 1.75;
+}
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* ── 장면 ── */
+.stage {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-gutter: stable both-edges;  /* 스크롤 막대가 생겨도 내용이 옆으로 밀리지 않게 */
+  display: flex;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.stage:focus { outline: none; }
+/* 페이지가 떠날 때 살짝 옅어진다 */
+.stage.leaving { opacity: 0; transform: translateY(-10px); transition-duration: 0.2s; }
+
+/* 페이지 하나: 화면보다 짧으면 세로 가운데에 놓인다 */
+.page {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: auto;
+  padding: 1.5rem 1.25rem 2rem;
+}
+.page, .rest, .choices, .reply-area, .chat, .splitter, .splitter-result, .compare-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap);
+}
+.rest, .choices, .reply-area, .chat, .splitter, .splitter-result, .compare-box { width: 100%; }
+.rest:empty, .reply-area:empty, .splitter-result:empty { display: none; }
+/* 새로 나온 내용은 아래에서 떠오른다 */
+.rest > *, .reply, .bubble { animation: rise 0.4s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+/* ── 글 ── */
+.title, .text, .big, .reply, .loading, .piece-count, .compare-name { margin: 0; }
+.title { font-size: var(--size-title); line-height: 1.2; letter-spacing: -0.02em; text-align: center; }
+.text, .reply, .big, .loading {
+  text-align: center;
+  white-space: pre-line;     /* 데이터의 줄바꿈(\n)을 그대로 보여 준다 */
+  word-break: keep-all;      /* 낱말 중간에서 줄이 바뀌지 않게 */
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.big { font-size: var(--size-big); font-weight: bold; line-height: 1.35; }
+.reply { font-weight: bold; }
+.loading { color: var(--ink-soft); }
+
+/* ── 그림 ── */
+.picture { margin: 0; width: 100%; display: flex; justify-content: center; }
+.picture img {
+  max-width: 100%;
+  height: min(36vh, 20rem);
+  object-fit: contain;
+  mix-blend-mode: multiply;  /* 그림의 흰 배경이 페이지 배경색에 자연스럽게 묻히게 */
+}
+.picture-small img { height: min(22vh, 11rem); }
+/* 그림 파일이 아직 없을 때 보이는 점선 상자 */
+.picture-empty {
+  width: min(100%, 30rem);
+  min-height: min(30vh, 16rem);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--line-soft);
+  border-radius: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+}
+.picture-small .picture-empty { min-height: min(16vh, 8rem); width: min(100%, 22rem); }
+
+/* ── 버튼 ── */
+.btn {
+  padding: 0.5em 1.4em;
+  border: var(--border) solid var(--ink);
+  border-radius: 1.6em;
+  background: var(--bg);
+  box-shadow: 0 var(--press) 0 var(--ink);
+  line-height: 1.4;
+  word-break: keep-all;
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s, background-color 0.15s;
+}
+.btn:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 30%, var(--bg)); }
+/* 누르면 살짝 눌린다 */
+.btn:active:not(:disabled), .btn.chosen { transform: translateY(var(--press)); box-shadow: 0 0 0 var(--ink); }
+.btn.chosen, .btn.chosen:hover { background: var(--accent); }
+.btn:disabled { cursor: default; }
+.btn:disabled:not(.chosen) { opacity: 0.5; }
+/* 다음 페이지 버튼은 더 크게 */
+.btn.next { margin-top: 0.4rem; padding: 0.6em 1.9em; font-size: 1.15em; }
+.btn.next::after { content: " →"; }
+.choice-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 0.9rem; padding-bottom: var(--press); }
+.choice-row:empty { display: none; }
+/* 안 해도 되는 활동을 여는 밑줄 글자 버튼 */
+.link-button { padding: 0.5rem; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; }
+
+/* ── 외계어 카드 ── */
+.cards { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.card {
+  padding: 0.7rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: var(--border) solid var(--ink);
+  border-radius: 1rem;
+  background: var(--panel);
+  text-align: center;
+  word-break: keep-all;
+  line-height: 1.5;
+}
+.card-word { font-size: 1.25em; }
+
+/* ── 대화 ── */
+.chat-log {
+  width: 100%;
+  max-width: 34rem;
+  height: min(34vh, 18rem);
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  border: var(--border) solid var(--ink);
+  border-radius: 1.4rem;
+}
+.bubble { flex: none; margin: 0; max-width: 85%; padding: 0.5rem 1rem; border-radius: 1.2rem; line-height: 1.55; word-break: keep-all; }
+.bubble.ai { align-self: flex-start; background: var(--accent); border-bottom-left-radius: 0.2rem; }
+.bubble.me { align-self: flex-end; background: var(--panel); border-bottom-right-radius: 0.2rem; }
+.bubble.typing { animation: blink 0.7s ease infinite alternate; }
+@keyframes blink { from { opacity: 0.4; } to { opacity: 1; } }
+
+/* ── 조각 쪼개기 ── */
+.splitter-form { width: 100%; max-width: 34rem; display: flex; gap: 0.8rem; align-items: center; padding-bottom: var(--press); }
+.splitter-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5em 1.1em;
+  border: var(--border) solid var(--ink);
+  border-radius: 1.6em;
+  background: var(--bg);
+}
+.splitter-form .btn { flex: none; }
+
+/* 조각 줄: 처음에는 붙어 있고(한 문장), .split이 붙으면 떨어진다 */
+.pieces { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; row-gap: 0.7rem; max-width: 100%; }
+.cell { display: inline-flex; flex-direction: column; align-items: center; transition: margin 0.3s ease; }
+.cell.gap { margin-left: 0.6rem; }
+.split .cell { margin: 0 0.2rem; }
+.split .cell.gap { margin-left: 1.1rem; }
+.piece {
+  --delay: calc(min(var(--order), 20) * 50ms);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* 글자가 많은 조각일수록 블록이 크다 */
+  height: calc(2.5rem + var(--len, 1) * 0.35rem);
+  border: 2px solid transparent;
+  font-size: calc(1.3rem + var(--len, 1) * 0.05rem);
+  line-height: 1;
+  white-space: pre;
+  transition: background-color 0.2s var(--delay), border-color 0.2s var(--delay), border-radius 0.2s var(--delay), padding 0.3s;
+}
+.split .piece {
+  padding: 0 0.5em;
+  border-color: var(--ink);
+  border-radius: 0.55rem;
+  background: var(--color);
+  animation: pop 0.4s var(--delay) backwards;
+}
+/* '톡' 하고 튀는 움직임 */
+@keyframes pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.18) translateY(-8px) rotate(-4deg); }
+  70% { transform: scale(0.95) rotate(2deg); }
+  100% { transform: none; }
+}
+/* 블록 아래 번호 */
+.piece-id, .slice-label { margin-top: 0.3rem; font-size: 0.85rem; line-height: 1.2; color: var(--ink-soft); white-space: nowrap; opacity: 0; transition: opacity 0.3s 0.3s; }
+.split .piece-id, .split .slice-label { opacity: 1; }
+.piece-count { font-weight: bold; font-size: 1.15em; }
+
+/* 한 글자가 여러 조각으로 잘린 모습: 조각마다 글자의 일부만 보인다 */
+.sliced { --glyph: 2.4rem; display: inline-flex; transition: gap 0.3s; }
+.split .sliced { gap: 4px; }
+.piece.slice {
+  position: relative;
+  width: calc(var(--glyph) / var(--count));
+  height: 2.85rem;
+  padding: 0;
+  overflow: hidden;
+  border-width: 0;
+}
+.split .piece.slice { border-radius: 3px; }
+.slice-text {
+  position: absolute;
+  left: calc(var(--glyph) / var(--count) * var(--index) * -1);
+  width: var(--glyph);
+  text-align: center;
+  font-size: 1.9rem;
 }
 
-/* 내용을 화면 가운데에 모으는 상자 */
-.app {
-  max-width: 720px;
-  margin: 4rem auto;
-  padding: 0 1.5rem;
+/* 두 AI 비교: 넓은 화면은 나란히, 좁은 화면은 위아래 */
+.compare { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.compare-side {
+  padding: 0.9rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  border-radius: 1.2rem;
+  background: var(--panel);
   text-align: center;
 }
+.compare-name { line-height: 1.4; }
 
-/* "준비 중" 안내 문구 */
-.notice {
-  color: #777;
+/* ── 챕터 동그라미 ── */
+.dots { flex: none; height: var(--bar-height); display: flex; justify-content: center; align-items: center; background: var(--bar); }
+.dot { width: 2.6rem; max-width: 11vw; height: 100%; padding: 0; display: grid; place-items: center; border: 0; background: none; cursor: pointer; }
+.dot::before { content: ""; width: 1.3rem; height: 1.3rem; border: 2px solid var(--bar-ink); border-radius: 50%; transition: background-color 0.2s, transform 0.2s; }
+.dot.now::before { background: var(--bar-ink); }
+.dot:hover:not(:disabled)::before { transform: scale(1.15); }
+.dot:disabled { cursor: default; }
+.dot:disabled::before { opacity: 0.35; }
+.dot:focus-visible { outline-color: var(--bar-ink); outline-offset: -4px; }
+
+/* ── 휴대폰 ── */
+@media (max-width: 36rem) {
+  .page { padding: 1.2rem 1rem 1.6rem; }
+  .card { padding: 0.6rem 0.4rem; }
+  .card-meaning { font-size: 0.95em; }
+  .compare { grid-template-columns: 1fr; }
+  .splitter-form { gap: 0.5rem; }
+  .splitter-form .btn { padding-inline: 1em; }
+}
+
+/* 움직임을 줄이도록 설정한 사람에게는 애니메이션을 보여 주지 않는다 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

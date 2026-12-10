@@ -6,17 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- 브라우저 탭 제목. build-gas가 이 값을 읽어 Apps Script 탭 제목으로도 쓴다 -->
     <title>AI의 대화법</title>
+    <!-- 탭 아이콘은 아직 없음 (비워 두어 "파일 없음" 오류를 막는다) -->
+    <link rel="icon" href="data:,">
+    <!-- 글꼴: 고운돋움 (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
     <!-- 디자인(CSS). 경로는 항상 상대 경로로 쓴다 (GitHub Pages 하위 주소에서도 동작하게) -->
     <link rel="stylesheet" href="css/style.css">
   </head>
   <body>
-    <!-- 앱 본문: 지금은 뼈대라서 제목과 안내 문구만 있다 -->
-    <main class="app">
-      <h1>AI의 대화법</h1>
-      <p class="notice">준비 중</p>
-    </main>
+    <!-- 장면이 그려지는 곳. 내용은 main.js의 장면 엔진이 data/scenes.json을 읽어서 채운다 -->
+    <main id="stage" class="stage" tabindex="-1"></main>
 
-    <!-- 브라우저에서 실행되는 JavaScript (화면이 먼저 그려진 뒤 실행되도록 본문 맨 끝에 둔다) -->
+    <!-- 화면 맨 아래 챕터 동그라미 9개 -->
+    <nav id="dots" class="dots" aria-label="챕터"></nav>
+
+    <!-- JavaScript. 서로 import하지 않고 window.aiLab에 기능을 올려 함께 쓴다. main.js가 맨 마지막에 앱을 시작한다 -->
+    <script type="module" src="js/model.js"></script>
+    <script type="module" src="js/tokens.js"></script>
     <script type="module" src="js/main.js"></script>
   </body>
 </html>

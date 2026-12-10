@@ -82,6 +82,11 @@ npm run deploy:gas       # Apps Script: 변환 → clasp push → 기존 배포 
 ## 배포 당일 할 일
 
 > 시작하기 전에 `NOTES.local.md`의 "배포 당일 주의"를 먼저 읽으세요.
+>
+> **순서: GitHub Pages를 먼저 올린 뒤(1~2번) Apps Script를 배포(3~4번)합니다.**
+> Apps Script에는 그림 파일을 올릴 수 없어서, 그림은 GitHub Pages 주소(`https://onegasip.github.io/ai-lab/img/`)에서 불러옵니다.
+> GitHub Pages가 먼저 열려 있지 않으면 Apps Script 화면에서 그림이 안 나옵니다.
+> GitHub Pages 주소가 바뀌면 `docs/js/main.js` 맨 위 설정의 `IMG_BASE_APPS_SCRIPT`도 바꿉니다.
 
 **1. GitHub 저장소 만들기와 push**
 

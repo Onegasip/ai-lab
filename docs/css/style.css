@@ -112,7 +112,7 @@ button, input { font: inherit; color: inherit; }
 
 /* ── 그림 ── */
 .page > .picture {
-  flex: 0 1000 var(--picture);  /* 1000: 다른 것보다 훨씬 먼저, 많이 줄어든다 */
+  flex: 0 1000000 var(--picture);  /* 아주 큰 수: 그림이 다 줄어들기 전에는 다른 상자가 1px도 줄지 않게 한다 */
   min-height: 0;
   width: 100%;
   margin: 0;

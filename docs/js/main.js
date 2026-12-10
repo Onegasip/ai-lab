@@ -246,6 +246,7 @@ function renderBlocks(container, blocks, onEnd) {
       } else if (!done && opened) {
         opened = false;
         rest.replaceChildren();
+        nextArea.replaceChildren();
       }
     };
     container.append(BLOCKS[block.type](block, setDone), rest);
@@ -253,11 +254,12 @@ function renderBlocks(container, blocks, onEnd) {
     if (block.optional) setDone(true);
     return;
   }
-  onEnd(container);
+  onEnd();
 }
 
 // ── 장면 엔진 ────────────────────────────────────────
 const stage = document.getElementById('stage');
+const nextArea = document.getElementById('next-area');
 const dots = document.getElementById('dots');
 
 let chapters = [];            // scenes.json의 챕터 목록
@@ -293,16 +295,15 @@ function nextOf(page) {
 function renderPage() {
   const page = chapters[current.c].pages[current.p] ?? comingSoon(current.c);
   const el = make('section', 'page');
-  renderBlocks(el, page.blocks, (container) => {
+  nextArea.replaceChildren();
+  renderBlocks(el, page.blocks, () => {
     // 모든 블록이 끝나면 다음 페이지 버튼이 나온다
     const next = makeButton('btn next', page.next, () => {
       if (moving) return;
       if (page.onNext) ACTIONS[page.onNext]();
       go(nextOf(page));
     });
-    container.append(next);
-    // 페이지를 처음 그릴 때(아직 화면에 붙기 전)는 스크롤하지 않는다
-    if (el.isConnected) reveal(next);
+    nextArea.replaceChildren(next);
   });
   stage.replaceChildren(el);
   stage.scrollTop = 0;
@@ -329,7 +330,7 @@ function renderDots() {
 async function go(target) {
   if (moving) return;
   moving = true;
-  stage.classList.add('leaving');
+  document.body.classList.add('leaving');
   await wait(reducedMotion() ? 0 : 220);
   current = target;
   visited.add(current.c);
@@ -338,7 +339,7 @@ async function go(target) {
     renderPage();
     stage.focus({ preventScroll: true });
   } finally {
-    stage.classList.remove('leaving');
+    document.body.classList.remove('leaving');
     moving = false;
   }
 }

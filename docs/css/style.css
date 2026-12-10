@@ -22,23 +22,28 @@
 
   /* 글꼴과 글자 크기 */
   --font: "Gowun Dodum", "Malgun Gothic", system-ui, sans-serif;
-  --size-text: clamp(1.125rem, 0.95rem + 0.6vw, 1.3rem);
-  --size-big: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
-  --size-title: clamp(2.75rem, 1.8rem + 4.5vw, 4.75rem);
+  --size-text: clamp(1rem, 0.9rem + 0.5vw, 1.3rem);   /* 휴대폰에서도 16px(1rem)보다 작아지지 않는다 */
+  --size-big: clamp(1.6rem, 1.2rem + 2vw, 2.5rem);
+  --size-title: clamp(2.5rem, 1.7rem + 4vw, 4.5rem);
+  --line: 1.65;             /* 줄 간격 */
 
   /* 간격과 모양 */
-  --page-width: 44rem;      /* 글이 놓이는 최대 폭 */
-  --gap: clamp(1rem, 2.4vh, 1.6rem);
+  --page-width: 48rem;      /* 글이 놓이는 최대 폭 */
+  --gap: clamp(0.5rem, 1.7vh, 1.5rem);
+  --picture: 46vh;          /* 큰 그림의 높이. 공간이 부족하면 그림이 가장 먼저 줄어든다 */
+  --picture-small: 30vh;    /* 작은 그림의 높이 */
   --border: 3px;
-  --press: 5px;             /* 버튼 두께 (누르면 이만큼 내려간다) */
-  --bar-height: 3.5rem;
+  --press: clamp(3px, 0.6vh, 5px);               /* 버튼 두께 (누르면 이만큼 내려간다) */
+  --next-height: clamp(3.75rem, 9vh, 5.5rem);    /* 다음 버튼 자리 */
+  --bar-height: clamp(2.5rem, 6vh, 3.5rem);      /* 챕터 띠 */
 }
 
 * { box-sizing: border-box; }
 
-/* 화면 전체: 위는 장면(내용이 길면 스크롤), 아래는 챕터 띠 */
+/* 화면 전체: 위에서부터 장면, 다음 버튼 자리, 챕터 띠. 셋을 합치면 화면 높이와 똑같다 */
 body {
   margin: 0;
+  overflow: hidden;
   height: 100vh;
   height: 100dvh;
   display: flex;
@@ -47,7 +52,7 @@ body {
   color: var(--ink);
   font-family: var(--font);
   font-size: var(--size-text);
-  line-height: 1.75;
+  line-height: var(--line);
 }
 button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
@@ -56,22 +61,29 @@ button, input { font: inherit; color: inherit; }
 .stage {
   flex: 1;
   min-height: 0;
-  overflow: hidden auto;
-  scrollbar-gutter: stable both-edges;  /* 스크롤 막대가 생겨도 내용이 옆으로 밀리지 않게 */
-  display: flex;
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  overflow: hidden auto;     /* 평소에는 스크롤이 없다. 아주 낮은 화면에서 내용이 잘리지 않게 하는 안전장치 */
 }
+.stage, .next-area { transition: opacity 0.35s ease, transform 0.35s ease; }
 .stage:focus { outline: none; }
 /* 페이지가 떠날 때 살짝 옅어진다 */
-.stage.leaving { opacity: 0; transform: translateY(-10px); transition-duration: 0.2s; }
+.leaving .stage, .leaving .next-area { opacity: 0; transform: translateY(-10px); transition-duration: 0.2s; }
 
-/* 페이지 하나: 화면보다 짧으면 세로 가운데에 놓인다 */
+/* 다음 버튼 자리: 버튼이 아직 없을 때도 자리를 비워 두어 화면이 흔들리지 않게 한다 */
+.next-area { flex: none; height: var(--next-height); display: flex; justify-content: center; align-items: center; padding-bottom: calc(var(--press) + 0.2rem); }
+.next-area .btn { animation: rise 0.4s ease both; }
+
+/* 페이지 하나: 장면 높이를 꽉 채우고, 내용은 세로 가운데에 모은다 */
 .page {
   width: 100%;
   max-width: var(--page-width);
-  margin: auto;
-  padding: 1.5rem 1.25rem 2rem;
+  height: 100%;
+  margin: 0 auto;
+  padding: clamp(0.6rem, 2vh, 1.5rem) 1.25rem clamp(0.3rem, 1vh, 1rem);
+  justify-content: safe center;
 }
+/* 내용은 줄어들지 않고 그림만 줄어든다. 체험 상자는 그림이 다 줄어든 다음에만 줄어든다 */
+.page > *, .rest > *, .chat > *, .splitter > * { flex: none; }
+.page > .chat, .page > .splitter, .rest > .splitter, .rest:has(.splitter) { flex: 0 1 auto; min-height: 0; }
 .page, .rest, .choices, .reply-area, .chat, .splitter, .splitter-result, .compare-box {
   display: flex;
   flex-direction: column;
@@ -99,19 +111,31 @@ button, input { font: inherit; color: inherit; }
 .loading { color: var(--ink-soft); }
 
 /* ── 그림 ── */
-.picture { margin: 0; width: 100%; display: flex; justify-content: center; }
+.page > .picture {
+  flex: 0 1000 var(--picture);  /* 1000: 다른 것보다 훨씬 먼저, 많이 줄어든다 */
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  container-type: size;
+}
+.page > .picture-small { flex-basis: var(--picture-small); }
 .picture img {
-  max-width: 100%;
-  height: min(36vh, 20rem);
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;  /* 그림의 흰 배경이 페이지 배경색에 자연스럽게 묻히게 */
 }
-.picture-small img { height: min(22vh, 11rem); }
+/* 너무 작아져서 알아볼 수 없으면 숨긴다 */
+@container (max-height: 2.5rem) { .picture > * { visibility: hidden; } }
 /* 그림 파일이 아직 없을 때 보이는 점선 상자 */
 .picture-empty {
   width: min(100%, 30rem);
-  min-height: min(30vh, 16rem);
-  padding: 1rem;
+  height: 100%;
+  overflow: hidden;
+  padding: 0.5rem 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -124,11 +148,10 @@ button, input { font: inherit; color: inherit; }
   text-align: center;
   word-break: keep-all;
 }
-.picture-small .picture-empty { min-height: min(16vh, 8rem); width: min(100%, 22rem); }
 
 /* ── 버튼 ── */
 .btn {
-  padding: 0.5em 1.4em;
+  padding: 0.4em 1.2em;
   border: var(--border) solid var(--ink);
   border-radius: 1.6em;
   background: var(--bg);
@@ -145,17 +168,17 @@ button, input { font: inherit; color: inherit; }
 .btn:disabled { cursor: default; }
 .btn:disabled:not(.chosen) { opacity: 0.5; }
 /* 다음 페이지 버튼은 더 크게 */
-.btn.next { margin-top: 0.4rem; padding: 0.6em 1.9em; font-size: 1.15em; }
+.btn.next { padding: 0.32em 1.9em; font-size: 1.15em; }
 .btn.next::after { content: " →"; }
-.choice-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 0.9rem; padding-bottom: var(--press); }
+.choice-row { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--press) + 0.45rem) 0.8rem; padding-bottom: var(--press); }
 .choice-row:empty { display: none; }
 /* 안 해도 되는 활동을 여는 밑줄 글자 버튼 */
 .link-button { padding: 0.5rem; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; }
 
 /* ── 외계어 카드 ── */
-.cards { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.cards { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.5rem, 1.4vh, 0.8rem); }
 .card {
-  padding: 0.7rem 0.8rem;
+  padding: clamp(0.3rem, 1vh, 0.7rem) 0.8rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -169,11 +192,13 @@ button, input { font: inherit; color: inherit; }
 .card-word { font-size: 1.25em; }
 
 /* ── 대화 ── */
-.chat-log {
+/* 대화가 길어지면 화면이 아니라 이 상자 안에서만 스크롤된다 */
+.chat > .chat-log {
+  flex: 0 1 clamp(11rem, 36vh, 20rem);
+  min-height: 8rem;
   width: 100%;
   max-width: 34rem;
-  height: min(34vh, 18rem);
-  padding: 1rem;
+  padding: clamp(0.6rem, 1.6vh, 1rem);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -187,8 +212,11 @@ button, input { font: inherit; color: inherit; }
 .bubble.typing { animation: blink 0.7s ease infinite alternate; }
 @keyframes blink { from { opacity: 0.4; } to { opacity: 1; } }
 
+/* 상자 안 스크롤 막대는 얇게 */
+.chat-log, .splitter-result { scrollbar-width: thin; }
+
 /* ── 조각 쪼개기 ── */
-.splitter-form { width: 100%; max-width: 34rem; display: flex; gap: 0.8rem; align-items: center; padding-bottom: var(--press); }
+.splitter-form { width: 100%; max-width: 34rem; display: flex; gap: 0.8rem; align-items: center; padding-bottom: calc(var(--press) + 0.2rem); }
 .splitter-input {
   flex: 1;
   min-width: 0;
@@ -198,6 +226,15 @@ button, input { font: inherit; color: inherit; }
   background: var(--bg);
 }
 .splitter-form .btn { flex: none; }
+
+/* 조각이 아주 많으면 화면이 아니라 이 상자 안에서만 스크롤된다 */
+.splitter > .splitter-result {
+  flex: 0 1 auto;
+  min-height: 5rem;
+  justify-content: flex-start;
+  overflow: hidden auto;
+  padding-top: 0.6rem;       /* 조각이 톡 튈 때 위가 잘리지 않게 */
+}
 
 /* 조각 줄: 처음에는 붙어 있고(한 문장), .split이 붙으면 떨어진다 */
 .pieces { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; row-gap: 0.7rem; max-width: 100%; }
@@ -257,9 +294,11 @@ button, input { font: inherit; color: inherit; }
   font-size: 1.9rem;
 }
 
-/* 두 AI 비교: 넓은 화면은 나란히, 좁은 화면은 위아래 */
-.compare { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+/* 두 AI 비교: 나란히. 조각이 많은 쪽이 더 넓어진다 */
+.compare { width: 100%; display: flex; gap: 1rem; }
 .compare-side {
+  flex: 1 1 auto;
+  min-width: 0;
   padding: 0.9rem 0.6rem;
   display: flex;
   flex-direction: column;
@@ -284,11 +323,21 @@ button, input { font: inherit; color: inherit; }
 
 /* ── 휴대폰 ── */
 @media (max-width: 36rem) {
-  .page { padding: 1.2rem 1rem 1.6rem; }
-  .card { padding: 0.6rem 0.4rem; }
-  .card-meaning { font-size: 0.95em; }
-  .compare { grid-template-columns: 1fr; }
+  .page { padding-inline: 1rem; }
+  .card { padding-inline: 0.3rem; }
+  .btn { padding-inline: 0.95em; }
+  .compare { gap: 0.6rem; }
+  .compare-side { padding-inline: 0.2rem; }
   .splitter-form { gap: 0.5rem; }
+  /* 조각 블록을 조금 작게 */
+  .piece { height: calc(1.9rem + var(--len, 1) * 0.28rem); font-size: calc(1.1rem + var(--len, 1) * 0.04rem); }
+  .pieces { row-gap: 0.4rem; }
+  .split .piece { padding-inline: 0.4em; }
+  .split .cell { margin-inline: 0.12rem; }
+  .split .cell.gap { margin-left: 0.7rem; }
+  .sliced { --glyph: 2rem; }
+  .piece.slice { height: 2.2rem; }
+  .slice-text { font-size: 1.6rem; }
   .splitter-form .btn { padding-inline: 1em; }
 }
 

@@ -53,7 +53,7 @@ button.spot:hover { background: var(--bg); }
 /* ── 5~6장. 다음 말 고르기와 온도 ── */
 .play, .play-area, .play-status { width: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(0.35rem, 1.1vh, 0.8rem); }
 .play-area:empty, .papers:empty, .map-status:empty { display: none; }
-.note { margin: 0; color: var(--ink-soft); font-size: 0.85em; line-height: 1.4; text-align: center; }
+.note { margin: 0; color: var(--ink-soft); font-size: 0.85em; line-height: 1.4; text-align: center; white-space: pre-line; }
 .sentence { margin: 0; font-size: 1.3em; line-height: 1.5; text-align: center; word-break: keep-all; }
 .blank { display: inline-block; min-width: 4em; border-bottom: var(--border) solid var(--ink); }
 .blank.filled { min-width: 0; padding: 0 0.4em; border-radius: 0.5em 0.5em 0 0; background: var(--accent); font-weight: bold; }
@@ -97,3 +97,42 @@ button.bar-row:disabled { cursor: default; }
   .temperature .bar-row { padding-block: 0; border-width: 0; }
   .bar-row { grid-template-columns: 5em 1fr 4.4em; padding-inline: 0.3rem; gap: 0.4rem; line-height: 1.35; }
 }
+
+/* ── 7장. AI의 말버릇 ── */
+.guesses { width: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(0.4rem, 1.2vh, 0.9rem); }
+.guess { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem 1rem; }
+.guess .btn { min-width: 4.4em; }
+
+/* '그는' / '그녀는' 비율: 막대 하나를 둘로 나눈다 */
+.splits { width: 100%; max-width: 36rem; display: grid; gap: clamp(0.5rem, 1.5vh, 1rem); }
+.split-job { margin: 0 0 0.2rem; text-align: center; }
+.split-bar { display: flex; height: 2.4em; border: var(--border) solid var(--ink); border-radius: 0.8em; overflow: hidden; white-space: nowrap; }
+.split-bar span { display: grid; place-items: center; min-width: 5.2em; }
+.split-he { flex: 0 1 calc(var(--share) * 100%); border-right: var(--border) solid var(--ink); background: var(--piece-2); animation: split-grow 0.6s ease backwards; }
+.split-she { flex: 1; background: var(--piece-5); }
+@keyframes split-grow { from { flex-basis: 50%; } }
+
+/* 남자 쪽 / 여자 쪽 막대: 가운데 선에서 양쪽으로 뻗는다 */
+.axis { width: 100%; max-width: 36rem; padding: clamp(0.4rem, 1.2vh, 0.9rem) 1rem; border: var(--border) solid var(--ink); border-radius: 1.4rem; background: var(--panel); line-height: 1.4; }
+.axis-head { display: flex; justify-content: space-between; margin-bottom: 0.2rem; }
+.axis-row { position: relative; height: clamp(1.5rem, 4vh, 2.1rem); }
+.axis-row::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px solid var(--ink); }
+.axis-bar { position: absolute; left: calc(var(--from) * 100%); width: calc(var(--size) * 100%); min-width: 4px; top: 12%; height: 76%; border: 2px solid var(--ink); border-radius: 0.4em; background: var(--color); }
+/* 직업 이름은 막대 반대쪽에 적어서 겹치지 않게 한다 */
+.axis-name { position: absolute; top: 50%; translate: 0 -50%; white-space: nowrap; }
+.axis-name.right { left: calc(50% + 0.6rem); }
+.axis-name.left { right: calc(50% + 0.6rem); }
+
+/* 질문과 대답 카드 */
+.answer-card { width: 100%; max-width: 36rem; padding: clamp(0.5rem, 1.6vh, 1.1rem) 1rem; display: flex; flex-direction: column; align-items: center; gap: clamp(0.35rem, 1.1vh, 0.8rem); border: var(--border) solid var(--ink); border-radius: 1.4rem; }
+.answer-q, .answer-truth, .stamp { margin: 0; text-align: center; word-break: keep-all; line-height: 1.45; }
+.answer-q { font-size: 1.15em; }
+.answer-card .bubble { max-width: 100%; }
+/* 틀린 답이라는 표시는 크고 분명하게 */
+.stamp { padding: 0.15em 1em; border: var(--border) solid var(--ink); border-radius: 0.6em; font-size: 1.2em; font-weight: bold; }
+.stamp.no { background: #ff9c86; }
+.stamp.ok { background: var(--piece-2); }
+.answer-card.wrong { border-color: #c8402a; }
+.answer-card.wrong .bubble { background: #ffe1d9; }
+.tabs .btn { padding-inline: 0.7em; min-width: 3em; }
+.answer-card .bar-row { grid-template-columns: 5em 1fr 3em; }

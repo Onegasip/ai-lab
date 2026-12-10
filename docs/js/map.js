@@ -77,7 +77,7 @@ function drawMap(words, { onPick, zoom } = {}) {
       s.width = s.el.offsetWidth;
       s.height = s.el.offsetHeight;
     }
-    for (let round = 0; round < 3000; round++) {
+    for (let round = 0; round < 400; round++) {
       let touching = false;
       for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
         const a = list[i];
@@ -100,6 +100,25 @@ function drawMap(words, { onPick, zoom } = {}) {
         s.y = Math.min(Math.max(s.y, s.height / 2 + 2), H - s.height / 2 - 2);
       }
       if (!touching) break;
+    }
+    // 그래도 겹치는 단어가 남으면, 하나씩 확인하면서 가장 가까운 빈자리로 옮긴다
+    const placed = [];
+    const free = (s, x, y) => x >= s.width / 2 + 2 && x <= W - s.width / 2 - 2 && y >= s.height / 2 + 2 && y <= H - s.height / 2 - 2
+      && placed.every((o) => Math.abs(o.x - x) >= (o.width + s.width) / 2 || Math.abs(o.y - y) >= (o.height + s.height) / 2);
+    for (const s of list) {
+      const { x, y } = s;
+      search: for (let far = 0; far < Math.max(W, H); far += 3) {
+        for (let turn = 0; turn < 24; turn++) {
+          const nx = x + far * Math.cos((turn * Math.PI) / 12);
+          const ny = y + far * Math.sin((turn * Math.PI) / 12);
+          if (free(s, nx, ny)) {
+            s.x = nx;
+            s.y = ny;
+            break search;
+          }
+        }
+      }
+      placed.push(s);
     }
     for (const s of list) {
       s.el.style.left = `${s.x}px`;

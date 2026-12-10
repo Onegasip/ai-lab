@@ -279,7 +279,7 @@ aiLab.widgets.temperature = (block, setDone) => {
     note.textContent = '';
     try {
       await writeThree(papers, status, prompt, chosen.value);
-      note.textContent = chosen.note;
+      if (!block.editable) note.textContent = chosen.note; // 자유 실험실에서는 설명을 붙이지 않는다
       setDone(true);
     } catch (e) {
       console.error(e);

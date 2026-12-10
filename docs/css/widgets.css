@@ -136,3 +136,57 @@ button.bar-row:disabled { cursor: default; }
 .answer-card.wrong .bubble { background: #ffe1d9; }
 .tabs .btn { padding-inline: 0.7em; min-width: 3em; }
 .answer-card .bar-row { grid-template-columns: 5em 1fr 3em; }
+
+/* ── 8장. 내 말은 어디서 ── */
+.net { margin: 0; padding: 0.1em 1em; border: 2px solid var(--ink); border-radius: 1em; background: var(--piece-2); line-height: 1.5; }
+.net.off { background: var(--piece-3); }
+/* 두 방식 비교 표 */
+.compare-table { width: 100%; border-collapse: separate; border-spacing: 0.4rem; table-layout: fixed; line-height: 1.4; text-align: center; word-break: keep-all; }
+.compare-table tr > :first-child { width: 22%; }
+.compare-table th { font-weight: bold; white-space: pre-line; }
+.compare-table tbody td { padding: clamp(0.25rem, 0.9vh, 0.6rem) 0.5rem; border-radius: 0.8rem; background: var(--panel); }
+.compare-table .picture { height: clamp(5.6rem, 19vh, 12rem); margin: 0 0 0.2rem; display: flex; justify-content: center; }
+.compare-table .picture-empty { font-size: 0.8rem; line-height: 1.3; padding: 0.2rem; overflow-wrap: anywhere; }
+
+/* ── 9장. 마무리 ── */
+.bubble.say { align-self: center; max-width: 36rem; }
+.credit { margin: 0; color: var(--ink-soft); font-size: 0.75rem; line-height: 1.35; text-align: center; word-break: keep-all; }
+/* 정리 카드 */
+.flips { list-style: none; width: 100%; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(0.6rem, 1.6vh, 1rem); }
+.flip { flex: 0 1 calc((100% - 3rem) / 4); min-height: clamp(9rem, 27vh, 14rem); perspective: 50rem; }
+.flip-inner { position: relative; display: grid; height: 100%; transform-style: preserve-3d; transition: transform 0.6s ease; }
+.flip.open .flip-inner { transform: rotateY(180deg); }
+.flip-face { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.6rem; border: var(--border) solid var(--ink); border-radius: 1rem; backface-visibility: hidden; text-align: center; line-height: 1.45; word-break: keep-all; }
+.flip-front { background: var(--color); font-size: 2rem; font-weight: bold; }
+.flip-back { transform: rotateY(180deg); background: var(--bg); }
+.flip-number { flex: none; width: 1.8em; height: 1.8em; display: grid; place-items: center; border-radius: 50%; background: var(--color); }
+/* 자유 실험실 */
+.lab { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.lab-tabs { display: flex; gap: 0.4rem; }
+.lab-tab { padding: 0.3em 1.3em; border: var(--border) solid var(--ink); border-bottom: 0; border-radius: 1rem 1rem 0 0; background: var(--panel); cursor: pointer; }
+.lab-tab[aria-selected="true"] { background: var(--accent); font-weight: bold; }
+.lab .steps { display: inline-flex; }
+/* 글을 쓰면 막대 자리를 종이에 내주어 한 화면에 들어오게 한다. 온도를 바꾸면 막대가 다시 보인다 */
+.lab .temperature:has(.paper) > .play-area { display: none; }
+/* 문장을 잇기 시작하면 안내와 입력창을 접는다. "처음부터 다시"를 누르면 다시 나온다 */
+.lab-panel:has(.chain-piece) > .text, .lab-panel:has(.chain-piece) .splitter-form { display: none; }
+.lab-panel { width: 100%; padding: clamp(0.5rem, 1.5vh, 1rem); display: flex; flex-direction: column; align-items: center; gap: clamp(0.35rem, 1vh, 0.8rem); border: var(--border) solid var(--ink); border-radius: 1.4rem; }
+
+@media (max-width: 36rem) {
+  .compare-table { border-spacing: 0.25rem; }
+  .compare-table tbody { font-size: 0.95rem; }
+  .compare-table .picture { height: 12vh; }
+  .compare-table .picture-empty { font-size: 0.65rem; line-height: 1.2; }
+  .flips { gap: 0.4rem; }
+  .flip { flex-basis: 100%; min-height: 0; }
+  .flip-face { flex-direction: row; justify-content: flex-start; padding: 0.25rem 0.6rem; text-align: left; border-width: 2px; min-height: 3.3rem; }
+  .flip-front { justify-content: center; font-size: 1.4rem; }
+  .lab-panel { padding-inline: 0.5rem; border-width: 2px; }
+  .lab-panel:has(.chain-piece) .note { display: none; }
+  .lab .steps { gap: 0.4rem; }
+  .lab .steps .btn { padding-inline: 0.6em; }
+  /* 결과가 나오면 안내 문구는 접어 둔다 */
+  .lab-panel:has(.paper, .pieces) > .text { display: none; }
+  .lab .splitter, .lab .splitter-result { gap: 0.3rem; }
+  .lab .pieces { row-gap: 0.25rem; }
+}

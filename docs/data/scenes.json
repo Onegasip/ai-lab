@@ -1,9 +1,9 @@
 {
   "_설명": [
-    "장면 데이터. main.js의 장면 엔진이 읽어서 화면을 그린다. 4~9장은 pages에 페이지를 추가하면 된다.",
+    "장면 데이터. main.js의 장면 엔진이 읽어서 화면을 그린다. 장마다 pages에 페이지를 추가하면 된다.",
     "페이지: { id, blocks: [블록...], next: '버튼 이름', onNext: 'preload'(선택) }",
     "블록은 위에서부터 차례로 나온다. 학생이 눌러야 하는 블록(choices, chat, button, widget)을 끝내야 그 아래 블록과 next 버튼이 나온다.",
-    "블록 종류: title, text, big, image, cards, choices, chat, button, widget",
+    "블록 종류: title, text, big, say(말풍선), credit(출처), image, cards, compareTable, choices, chat, button, widget",
     "글자 규칙: {AI} = AI 이름, {AI:은/는} = 이름 + 받침에 맞는 조사, **글자** = 굵게, \\n = 줄바꿈"
   ],
   "chapters": [
@@ -494,7 +494,60 @@
         }
       ]
     },
-    { "title": "내 말은 어디서", "pages": [] },
+    {
+      "title": "내 말은 어디서",
+      "pages": [
+        {
+          "id": "8-1",
+          "blocks": [
+            { "type": "image", "file": "ch8-question.png", "desc": "컴퓨터, 구름, 큰 건물로 가는 갈림길 앞에 선 말풍선" },
+            { "type": "text", "text": "**지금까지 {AI}에게 입력한 말은 어디로 갔을까요?**" },
+            {
+              "type": "choices",
+              "options": [
+                { "label": "{AI:을/를} 만든 회사 컴퓨터", "reply": "많은 AI가 그렇게 일하죠. 그런데 {AI:은/는} 조금 달라요." },
+                { "label": "인터넷 어딘가", "reply": "그렇게 생각할 수 있어요. 그런데 {AI:은/는} 조금 달라요." },
+                { "label": "내 컴퓨터 안", "reply": "맞아요! 어떻게 알았어요?" }
+              ]
+            }
+          ],
+          "next": "알아보기"
+        },
+        {
+          "id": "8-2",
+          "blocks": [
+            { "type": "image", "file": "ch8-inside.png", "desc": "노트북 화면 안에서 열심히 일하는 {AI}" },
+            { "type": "text", "text": "{AI:은/는} 지금 **여러분의 컴퓨터 안에서** 계산하고 있었어요. 사실 처음 '알아보러 가기'를 누른 순간부터, {AI}의 머릿속(모델 파일)을 여러분 컴퓨터로 몰래 내려받고 있었어요. 그래서 여러분이 입력한 말은 컴퓨터 밖으로 나가지 않았어요." },
+            {
+              "type": "widget", "name": "offlineTry", "optional": true,
+              "openLabel": "와이파이를 꺼도 대답할까?",
+              "intro": "와이파이를 끄고 {AI}에게 물어보세요. 다 해 보면 다시 켜 주세요.",
+              "prompts": ["학교가 끝나면", "아침에 일어나서", "배가 고파서", "겨울이 되면"]
+            }
+          ],
+          "next": "다른 AI는?"
+        },
+        {
+          "id": "8-3",
+          "blocks": [
+            { "type": "text", "text": "우리가 흔히 쓰는 AI 챗봇은 보통 방식이 달라요. 입력한 말이 인터넷을 타고 그 회사의 커다란 컴퓨터로 가서 계산돼요." },
+            {
+              "type": "compareTable",
+              "files": ["ch8-compare-mine.png", "ch8-compare-far.png"],
+              "descs": ["노트북 안에서 말풍선이 맴도는 모습", "노트북에서 먼 건물로 말풍선이 날아가는 모습"],
+              "heads": ["{AI}\n(내 컴퓨터)", "흔한 AI 챗봇\n(회사 컴퓨터)"],
+              "rows": [
+                ["내 말이 가는 곳", "내 컴퓨터 안", "회사 컴퓨터"],
+                ["똑똑한 정도", "작은 머릿속이라 아직 서툰", "큰 머릿속이라 훨씬 똑똑"],
+                ["처음 시작할 때", "머릿속을 내려받는 시간이 걸림", "바로 시작"]
+              ]
+            },
+            { "type": "text", "text": "어느 쪽이 더 좋다기보다는, 서로 다른 방식이에요. 여러분이 AI에게 하는 말이 어디로 가는지 알고 있으면 돼요." }
+          ],
+          "next": "여행 마무리하기"
+        }
+      ]
+    },
     { "title": "마무리", "pages": [] }
   ]
 }

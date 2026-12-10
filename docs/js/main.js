@@ -189,6 +189,11 @@ const BLOCKS = {
   // 한 줄 강조
   big: (b) => setText(make('p', 'big'), b.text),
 
+  // AI가 하는 말 (말풍선)
+  say: (b) => setText(make('p', 'bubble ai say'), b.text),
+  // 화면 아래 작은 글씨 (출처 표기)
+  credit: (b) => setText(make('p', 'credit'), b.text),
+
   // 그림. 파일이 없으면 점선 상자에 파일 이름과 설명을 보여 준다
   image(b) {
     const box = make('figure', `picture ${b.size === 'small' ? 'picture-small' : ''}`);
@@ -204,6 +209,27 @@ const BLOCKS = {
     if (img.complete && !img.naturalWidth) showEmpty(); // 이미 받기에 실패한 그림
     else img.addEventListener('error', showEmpty, { once: true });
     return box;
+  },
+
+  // 두 방식을 나란히 견주는 표. 칸 제목 위에 그림을 하나씩 둔다
+  compareTable(b) {
+    const table = make('table', 'compare-table');
+    const head = table.createTHead().insertRow();
+    head.append(make('td'));
+    b.heads.forEach((text, i) => {
+      const cell = make('th');
+      cell.scope = 'col';
+      cell.append(BLOCKS.image({ file: b.files[i], desc: b.descs[i] }), setText(make('span'), text));
+      head.append(cell);
+    });
+    const body = table.createTBody();
+    for (const [name, ...cells] of b.rows) {
+      const row = body.insertRow();
+      const title = make('th', '', name);
+      title.scope = 'row';
+      row.append(title, ...cells.map((text) => make('td', '', text)));
+    }
+    return table;
   },
 
   // 외계어 예시 카드

@@ -180,16 +180,29 @@
                 { "label": "똑같을 것 같아요", "reply": "의외죠? 영어 AI는 \"사랑해\"를 7조각으로 쪼개요." }
               ]
             },
-            { "type": "widget", "name": "tokenCompare", "text": "사랑해" },
-            { "type": "button", "label": "그럼 \"I love you\"는요?" },
+            { "type": "widget", "name": "tokenCompare", "text": "사랑해" }
+          ],
+          "next": "그럼 \"I love you\"는요?"
+        },
+        {
+          "id": "3-4",
+          "blocks": [
+            { "type": "image", "file": "ch3-two-ai.png", "size": "small", "desc": "마주 선 {AI:과/와} 영어 AI 친구" },
             { "type": "widget", "name": "tokenCompare", "text": "I love you" },
-            { "type": "text", "text": "같은 문장인데 누가 쪼개느냐에 따라 결과가 정반대예요. AI는 자주 본 말일수록 크게 묶어서 읽어요. 어떤 언어로 된 글을 더 많이 읽었는지가 조각 크기에 그대로 드러나는 거예요." },
+            { "type": "text", "text": "같은 문장인데 누가 쪼개느냐에 따라 결과가 정반대예요. AI는 자주 본 말일수록 크게 묶어서 읽어요. 어떤 언어로 된 글을 더 많이 읽었는지가 조각 크기에 그대로 드러나는 거예요." }
+          ],
+          "next": "다음"
+        },
+        {
+          "id": "3-5",
+          "blocks": [
+            { "type": "image", "file": "ch3-cutter.png", "size": "small", "desc": "자를 준비를 하고 기다리는 {AI}" },
             { "type": "widget", "name": "tokenSplitter", "optional": true, "openLabel": "더 해 보고 싶다면", "intro": "조각이 가장 적게 나오는 문장, 가장 많이 나오는 문장을 만들어 보세요.", "placeholder": "아무 문장이나 적어 보세요" }
           ],
           "next": "다음"
         },
         {
-          "id": "3-4",
+          "id": "3-6",
           "blocks": [
             { "type": "image", "file": "ch3-numbers.png", "desc": "색색의 조각 블록을 들고 고민하는 {AI}" },
             { "type": "text", "text": "조각마다 번호가 붙어 있어요. 그런데 번호는 그냥 숫자일 뿐이에요. AI는 숫자만 보고 '강아지'가 어떤 뜻인지 어떻게 알까요?" }

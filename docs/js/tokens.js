@@ -5,6 +5,7 @@
 const aiLab = (window.aiLab ??= {});
 aiLab.widgets ??= {};
 
+const MAX_LENGTH = 30; // 학생이 입력할 수 있는 글자 수 (휴대폰에서도 조각이 한 화면에 들어오는 길이)
 const COLORS = 6; // 조각 색 개수 (style.css의 --piece-1 ~ --piece-6)
 
 // ── 쪼개기 ───────────────────────────────────────────
@@ -139,19 +140,29 @@ aiLab.widgets.tokenSplitter = (block, setDone) => {
   const form = aiLab.make('form', 'splitter-form');
   const input = aiLab.make('input', 'splitter-input');
   input.type = 'text';
-  input.maxLength = 60;
+  input.maxLength = MAX_LENGTH;
   input.placeholder = block.placeholder;
   input.autocomplete = 'off';
   input.setAttribute('aria-label', '쪼갤 문장');
   const submit = aiLab.make('button', 'btn choice', '쪼개기');
   submit.type = 'submit';
-  form.append(input, submit);
+  // 입력창 오른쪽 끝에 "0/30"처럼 글자 수를 보여 준다
+  const field = aiLab.make('div', 'splitter-field');
+  const counter = aiLab.make('span', 'splitter-counter', `0/${MAX_LENGTH}`);
+  input.addEventListener('input', () => {
+    // 한글을 조합하는 동안에는 잠깐 제한을 넘을 수 있어서, 숫자는 최대값까지만 보여 준다
+    const length = Math.min(input.value.length, MAX_LENGTH);
+    counter.textContent = `${length}/${MAX_LENGTH}`;
+    counter.classList.toggle('full', length === MAX_LENGTH);
+  });
+  field.append(input, counter);
+  form.append(field, submit);
   const result = aiLab.make('div', 'splitter-result');
   result.setAttribute('aria-live', 'polite');
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const sentence = input.value.trim();
+    const sentence = input.value.slice(0, MAX_LENGTH).trim();
     if (!sentence) {
       result.replaceChildren(aiLab.make('p', 'loading', '쪼갤 말을 먼저 적어 주세요.'));
       input.focus();

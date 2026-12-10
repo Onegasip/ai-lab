@@ -128,8 +128,8 @@ button, input { font: inherit; color: inherit; }
   object-fit: contain;
   mix-blend-mode: multiply;  /* 그림의 흰 배경이 페이지 배경색에 자연스럽게 묻히게 */
 }
-/* 너무 작아져서 알아볼 수 없으면 숨긴다 */
-@container (max-height: 2.5rem) { .picture > * { visibility: hidden; } }
+/* 90px보다 작아질 상황이면 작게 보여 주지 않고 숨긴다 */
+@container (max-height: 89.9px) { .picture > * { visibility: hidden; } }
 /* 그림 파일이 아직 없을 때 보이는 점선 상자 */
 .picture-empty {
   width: min(100%, 30rem);
@@ -194,7 +194,7 @@ button, input { font: inherit; color: inherit; }
 /* ── 대화 ── */
 /* 대화가 길어지면 화면이 아니라 이 상자 안에서만 스크롤된다 */
 .chat > .chat-log {
-  flex: 0 1 clamp(11rem, 36vh, 20rem);
+  flex: 0 1 clamp(11rem, 33vh, 20rem);
   min-height: 8rem;
   width: 100%;
   max-width: 34rem;
@@ -217,10 +217,13 @@ button, input { font: inherit; color: inherit; }
 
 /* ── 조각 쪼개기 ── */
 .splitter-form { width: 100%; max-width: 34rem; display: flex; gap: 0.8rem; align-items: center; padding-bottom: calc(var(--press) + 0.2rem); }
+/* 입력창과 그 안 오른쪽 끝의 글자 수 */
+.splitter-field { position: relative; flex: 1; min-width: 0; }
+.splitter-counter { position: absolute; right: 1.1em; top: 50%; transform: translateY(-50%); font-size: 0.85em; color: var(--ink-soft); pointer-events: none; }
+.splitter-counter.full { color: var(--ink); font-weight: bold; }
 .splitter-input {
-  flex: 1;
-  min-width: 0;
-  padding: 0.5em 1.1em;
+  width: 100%;
+  padding: 0.5em 4.2em 0.5em 1.1em;
   border: var(--border) solid var(--ink);
   border-radius: 1.6em;
   background: var(--bg);

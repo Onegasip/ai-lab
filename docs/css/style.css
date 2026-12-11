@@ -314,6 +314,34 @@ button, input { font: inherit; color: inherit; }
 }
 .compare-name { line-height: 1.4; }
 
+/* ── 챕터가 바뀔 때 덮는 막 ── */
+/* 챕터 띠는 가리지 않아서 동그라미가 옮겨 가는 것이 보인다 */
+.curtain {
+  position: fixed;
+  inset: 0 0 var(--bar-height);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  background: var(--color);
+  text-align: center;
+  word-break: keep-all;
+}
+.curtain[hidden] { display: none; }
+.curtain.closing { animation: curtain-in 0.45s ease-out both; }
+.curtain.opening { animation: curtain-out 0.45s ease-in both; }
+@keyframes curtain-in { from { transform: translateX(100%); } }
+@keyframes curtain-out { to { transform: translateX(-100%); } }
+.curtain-number, .curtain-title { margin: 0; }
+.curtain-number { padding: 0 0.9em; border: var(--border) solid var(--ink); border-radius: 99rem; background: var(--bg); font-weight: bold; }
+.curtain-title { font-size: var(--size-title); font-weight: bold; line-height: 1.2; text-wrap: balance; }
+/* 막이 덮인 다음 번호와 제목이 차례로 떠오른다 */
+.closing .curtain-number { animation: rise 0.35s 0.3s ease both; }
+.closing .curtain-title { animation: rise 0.35s 0.42s ease both; }
+
 /* ── 챕터 동그라미 ── */
 .dots { flex: none; height: var(--bar-height); display: flex; justify-content: center; align-items: center; background: var(--bar); }
 .dot { width: 2.6rem; max-width: 11vw; height: 100%; padding: 0; display: grid; place-items: center; border: 0; background: none; cursor: pointer; }

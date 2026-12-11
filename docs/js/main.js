@@ -368,6 +368,7 @@ function renderBlocks(container, blocks, onEnd) {
 const stage = document.getElementById('stage');
 const nextArea = document.getElementById('next-area');
 const dots = document.getElementById('dots');
+const curtain = document.getElementById('curtain');
 
 let chapters = [];            // scenes.json의 챕터 목록
 let current = { c: 0, p: 0 }; // 지금 챕터와 페이지 (0부터 센다)
@@ -439,20 +440,56 @@ function renderDots() {
   }));
 }
 
-// 다른 페이지로 부드럽게 넘어간다
+// 지금 위치를 바꾸고 화면을 새로 그린다
+function show(target) {
+  current = target;
+  visited.add(current.c);
+  renderDots();
+  renderPage();
+  stage.focus({ preventScroll: true });
+}
+
+// 같은 챕터 안에서 페이지가 바뀔 때: 살짝 옅어졌다가 나타난다
+async function turnPage(target) {
+  document.body.classList.add('leaving');
+  try {
+    await wait(reducedMotion() ? 0 : 220);
+    show(target);
+  } finally {
+    document.body.classList.remove('leaving');
+  }
+}
+
+// 챕터가 바뀔 때: 색깔 막이 화면을 덮고 챕터 제목을 보여 준 뒤 걷힌다
+// (시간은 style.css의 .curtain 애니메이션 길이와 맞춘다)
+async function turnChapter(target) {
+  curtain.style.setProperty('--color', `var(--piece-${target.c % 6 + 1})`);
+  curtain.className = 'curtain closing';
+  curtain.hidden = false;
+  curtain.replaceChildren(
+    make('p', 'curtain-number', `${target.c + 1}장`),
+    make('p', 'curtain-title', chapters[target.c].title),
+  );
+  try {
+    await wait(1500);   // 덮기 0.45초 + 제목 읽는 시간
+    show(target);
+    curtain.className = 'curtain opening';
+    await wait(450);    // 걷히기
+  } finally {
+    curtain.hidden = true;
+    curtain.replaceChildren();
+  }
+}
+
+// 다른 페이지로 넘어간다. 챕터가 바뀌면 다른 연출을 쓴다
 async function go(target) {
   if (moving) return;
   moving = true;
-  document.body.classList.add('leaving');
-  await wait(reducedMotion() ? 0 : 220);
-  current = target;
-  visited.add(current.c);
   try {
-    renderDots();
-    renderPage();
-    stage.focus({ preventScroll: true });
+    // 움직임을 줄이도록 설정한 사람에게는 막을 보여 주지 않는다
+    if (target.c !== current.c && !reducedMotion()) await turnChapter(target);
+    else await turnPage(target);
   } finally {
-    document.body.classList.remove('leaving');
     moving = false;
   }
 }

@@ -133,7 +133,9 @@ async function waitFor(box, load, message) {
       // 큰 모델을 받는 중이면 몇 %인지도 보여 준다
       showing = setInterval(() => {
         const percent = load === aiLab.model.languageModel ? aiLab.model.percent() : 0;
-        if (percent) setText(text, `${message} ${percent}%`);
+        // 다 받은 뒤에도 모델을 여는 데 시간이 걸리므로, 100%에서 멈춘 것처럼 보이지 않게 문구를 바꾼다
+        if (percent >= 100) setText(text, '{AI:이/가} 머릿속을 깨우고 있어요…');
+        else if (percent) setText(text, `${message} ${percent}%`);
       }, 300);
     }, 150);
     try {
@@ -353,7 +355,8 @@ function renderBlocks(container, blocks, onEnd) {
       } else if (!done && opened) {
         opened = false;
         rest.replaceChildren();
-        nextArea.replaceChildren();
+        // 이미 떠난 페이지라면 지금 페이지의 다음 버튼을 건드리지 않는다
+        if (container.isConnected) nextArea.replaceChildren();
       }
     };
     container.append(BLOCKS[block.type](block, setDone), rest);
@@ -374,6 +377,7 @@ let chapters = [];            // scenes.json의 챕터 목록
 let current = { c: 0, p: 0 }; // 지금 챕터와 페이지 (0부터 센다)
 const visited = new Set();    // 가 본 챕터
 let moving = false;           // 페이지가 바뀌는 중인지 (버튼 두 번 눌림 방지)
+let pageId = 0;               // 페이지를 그릴 때마다 1씩 늘린다 (떠난 페이지의 늦은 결과를 걸러 낸다)
 
 // 페이지를 떠날 때 실행할 일 (scenes.json의 onNext)
 const ACTIONS = {
@@ -409,8 +413,11 @@ function nextOf(page) {
 function renderPage() {
   const page = chapters[current.c].pages[current.p] ?? comingSoon(current.c);
   const el = make('section', 'page');
+  const id = ++pageId;
   nextArea.replaceChildren();
   renderBlocks(el, page.blocks, () => {
+    // 앞 페이지의 체험이 늦게 끝난 경우: 지금 페이지의 다음 버튼을 열지 않는다
+    if (id !== pageId) return;
     // 모든 블록이 끝나면 다음 페이지 버튼이 나온다
     const next = makeButton('btn next', page.next, () => {
       if (moving) return;
@@ -423,19 +430,25 @@ function renderPage() {
   stage.scrollTop = 0;
 }
 
-// 챕터 동그라미를 그린다. 가 본 챕터만 누를 수 있다
+// 챕터 동그라미를 그린다. 아직 안 간 챕터도 눌러서 바로 갈 수 있다 (안 간 챕터는 옅게 보인다)
 function renderDots() {
   dots.replaceChildren(...chapters.map((chapter, c) => {
     const dot = make('button', 'dot');
     dot.type = 'button';
     dot.title = `${c + 1}. ${chapter.title}`;
     dot.setAttribute('aria-label', dot.title);
-    dot.disabled = !visited.has(c);
+    dot.dataset.n = c + 1; // 동그라미 안에 장 번호를 보여 준다 (style.css)
+    if (!visited.has(c)) dot.classList.add('unseen');
     if (c === current.c) {
       dot.classList.add('now');
       dot.setAttribute('aria-current', 'step');
     }
-    dot.addEventListener('click', () => go({ c, p: 0 }));
+    dot.addEventListener('click', () => {
+      if (c === current.c) return; // 지금 장을 다시 누르면 읽던 페이지를 그대로 둔다
+      // 첫 화면의 '알아보러 가기'를 건너뛰고 왔어도 그림과 모델을 받기 시작한다 (이미 받는 중이면 다시 받지 않는다)
+      if (c > 0) ACTIONS.preload();
+      go({ c, p: 0 });
+    });
     return dot;
   }));
 }

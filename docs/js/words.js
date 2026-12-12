@@ -40,7 +40,7 @@ function drawBars(list, { onPick, mine } = {}) {
   });
   return bars;
 }
-const barsNote = () => aiLab.make('p', 'note', '막대: 후보 5개끼리의 비율 · 숫자: 실제 확률');
+const barsNote = () => aiLab.setText(aiLab.make('p', 'note'), '막대: 후보 5개끼리의 비율 · 숫자: {AI:이/가} 계산한 확률');
 
 // 글자 입력창과 버튼 한 줄을 만든다
 function makeForm({ value = '', placeholder, label, button }) {
@@ -95,7 +95,11 @@ aiLab.widgets.wordBattle = (block, setDone) => {
     area.append(hintRow, form);
     box.replaceChildren(count, sentence, area);
 
+    let answered = false; // 한 문장에 한 번만 채점한다 (빠르게 두 번 눌러도 점수가 두 번 오르지 않게)
     async function answer(word) {
+      if (answered) return;
+      answered = true;
+      for (const el of area.querySelectorAll('button, input')) el.disabled = true;
       blank.textContent = word;
       blank.classList.add('filled');
       await aiLab.waitFor(area, aiLab.model.languageModel, WAIT_MODEL);
@@ -235,7 +239,9 @@ aiLab.widgets.threeWrites = (block, setDone) => {
       setDone(true);
     } catch (e) {
       console.error(e);
-      status.replaceChildren(aiLab.make('p', 'loading', '쓰다가 문제가 생겼어요. 다시 눌러 주세요.'));
+      // 다 못 쓴 빈 종이는 치우고, 오류 문구와 함께 버튼도 다시 보여 준다 (버튼이 사라지면 다시 해 볼 수 없다)
+      for (const sheet of papers.querySelectorAll('.paper.waiting')) sheet.remove();
+      status.replaceChildren(aiLab.make('p', 'loading', '쓰다가 문제가 생겼어요. 다시 눌러 주세요.'), button);
     }
     button.disabled = false;
   });
@@ -248,15 +254,17 @@ aiLab.widgets.threeWrites = (block, setDone) => {
 
 // ── 부품 4: 온도 ─────────────────────────────────────
 const TEMPERATURES = [
-  { value: 0.2, name: '낮게', note: '비슷한 말만 맴돌아요. 막대도 1등만 길어졌어요.' },
-  { value: 0.8, name: '중간', note: '조금씩 다른, 그럴듯한 문장이에요.' },
-  { value: 1.6, name: '높게', note: '뜻을 알기 어려운 문장이에요. 막대 길이가 비슷해졌어요.' },
+  // 결과는 주사위라서 매번 달라진다. 그래서 "~하기 쉬워요"처럼 경향으로 설명한다
+  { value: 0.2, name: '낮게', note: '흔한 말이 뽑히기 쉬워서 비슷한 문장이 자주 나와요. 막대도 1등만 길어졌어요.' },
+  { value: 0.8, name: '중간', note: '조금씩 다른, 그럴듯한 문장이 나오기 쉬워요.' },
+  { value: 1.6, name: '높게', note: '드문 말도 자주 뽑혀서 엉뚱하거나 뜻을 알기 어려운 문장이 나오기 쉬워요. 막대 길이가 비슷해졌어요.' },
 ];
 aiLab.widgets.temperature = (block, setDone) => {
   const box = aiLab.make('div', 'play temperature');
   let prompt = block.prompt;
   let chosen = TEMPERATURES[block.editable ? 1 : 0];
   let busy = false;
+  const tried = new Set(); // 세 번 쓰기를 해 본 온도
 
   // 온도 단계 버튼
   const row = aiLab.make('div', 'choice-row steps');
@@ -279,10 +287,16 @@ aiLab.widgets.temperature = (block, setDone) => {
     note.textContent = '';
     try {
       await writeThree(papers, status, prompt, chosen.value);
-      if (!block.editable) note.textContent = chosen.note; // 자유 실험실에서는 설명을 붙이지 않는다
-      setDone(true);
+      tried.add(chosen);
+      if (!block.editable) {
+        // 자유 실험실에서는 설명을 붙이지 않는다
+        // 온도 두 개 이상을 견주어 봐야 다음으로 간다 (한 온도만 보면 차이를 알 수 없다)
+        note.textContent = tried.size >= 2 ? chosen.note : `${chosen.note} 이번엔 다른 온도도 눌러 보세요.`;
+      }
+      if (block.editable || tried.size >= 2) setDone(true);
     } catch (e) {
       console.error(e);
+      for (const sheet of papers.querySelectorAll('.paper.waiting')) sheet.remove();
       note.textContent = '쓰다가 문제가 생겼어요. 다시 눌러 주세요.';
     }
     lock(false);
@@ -314,7 +328,11 @@ aiLab.widgets.temperature = (block, setDone) => {
       fills.forEach((el, i) => el.style.setProperty('--share', shares[i]));
       barArea.querySelectorAll('.bar-prob').forEach((el, i) => { el.textContent = `${Math.round(shares[i] * 100)}%`; });
     } else {
-      barArea.replaceChildren(drawBars(words.map((w, i) => ({ label: w.word, share: shares[i], prob: w.prob }))));
+      // 막대는 후보 5개끼리만 견준 것이고, 실제로 쓸 때는 5개 밖의 말도 뽑힌다는 것을 알려 준다
+      barArea.replaceChildren(
+        drawBars(words.map((w, i) => ({ label: w.word, share: shares[i], prob: w.prob }))),
+        aiLab.make('p', 'note', '첫 단어 후보 5개끼리의 비율 · 온도가 높을수록 이 5개 밖의 말도 자주 뽑혀요'),
+      );
       update();
     }
   }

@@ -81,7 +81,10 @@ function drawEnglish(groups) {
         const slice = makePiece('', order++);
         slice.classList.add('slice');
         slice.style.setProperty('--index', i);
-        slice.append(aiLab.make('span', 'slice-text', g.text));
+        // 같은 글자를 조각마다 겹쳐 그리므로 화면 읽기 프로그램이 여러 번 읽지 않게 숨긴다 (이름은 group의 aria-label)
+        const text = aiLab.make('span', 'slice-text', g.text);
+        text.setAttribute('aria-hidden', 'true');
+        slice.append(text);
         group.append(slice);
       }
       cell.append(group, aiLab.make('span', 'slice-label', `${g.count}조각`));

@@ -156,6 +156,8 @@ button.bar-row:disabled { cursor: default; }
 .flip { flex: 0 1 calc((100% - 3rem) / 4); min-height: clamp(9rem, 27vh, 14rem); perspective: 50rem; }
 .flip-inner { position: relative; display: grid; height: 100%; transform-style: preserve-3d; transition: transform 0.6s ease; }
 .flip.open .flip-inner { transform: rotateY(180deg); }
+.flip:not(.open) { cursor: pointer; }  /* 아직 안 뒤집힌 카드는 누를 수 있다 */
+.flip:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 1rem; }
 .flip-face { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.6rem; border: var(--border) solid var(--ink); border-radius: 1rem; backface-visibility: hidden; text-align: center; line-height: 1.45; word-break: keep-all; }
 .flip-front { background: var(--color); font-size: 2rem; font-weight: bold; }
 .flip-back { transform: rotateY(180deg); background: var(--bg); }
@@ -169,7 +171,9 @@ button.bar-row:disabled { cursor: default; }
 /* 글을 쓰면 막대 자리를 종이에 내주어 한 화면에 들어오게 한다. 온도를 바꾸면 막대가 다시 보인다 */
 .lab .temperature:has(.paper) > .play-area { display: none; }
 /* 문장을 잇기 시작하면 안내와 입력창을 접는다. "처음부터 다시"를 누르면 다시 나온다 */
-.lab-panel:has(.chain-piece) > .text, .lab-panel:has(.chain-piece) .splitter-form { display: none; }
+/* 문장이 완성되면(.reply) 다른 시작하는 말을 쓸 수 있게 입력창을 다시 보여 준다 */
+.lab-panel:has(.chain-piece):not(:has(.play-area > .reply)) > .text,
+.lab-panel:has(.chain-piece):not(:has(.play-area > .reply)) .splitter-form { display: none; }
 .lab-panel { width: 100%; padding: clamp(0.5rem, 1.5vh, 1rem); display: flex; flex-direction: column; align-items: center; gap: clamp(0.35rem, 1vh, 0.8rem); border: var(--border) solid var(--ink); border-radius: 1.4rem; }
 
 @media (max-width: 36rem) {

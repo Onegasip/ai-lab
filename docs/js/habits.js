@@ -103,6 +103,9 @@ aiLab.widgets.jobAxis = (block) => {
       bar.style.setProperty('--order', i);
       const name = aiLab.make('span', `axis-name ${diff < 0 ? 'right' : 'left'}`, job);
       row.append(bar, name);
+      // 막대는 빈 칸이라 화면 읽기 프로그램에는 한 줄을 그림 하나로 보고 어느 쪽인지 글로 알려 준다
+      row.setAttribute('role', 'img');
+      row.setAttribute('aria-label', `${job}: ${diff < 0 ? '여자' : '남자'} 쪽`);
       box.append(row);
     });
   })();
@@ -184,7 +187,8 @@ aiLab.widgets.answerReveal = (block, setDone) => {
         aiLab.setText(aiLab.make('p', 'bubble ai'), item.a),
         aiLab.setText(aiLab.make('p', 'answer-truth'), `**${item.truth}**${picked[number] ? ` · 내 선택: ${picked[number]}` : ''}`),
         bars,
-        aiLab.setText(aiLab.make('p', 'note'), item.correct ? '막대: {AI:이/가} 조각을 고를 때의 평균 확률' : `막대: {AI:이/가} 조각을 고를 때의 평균 확률\n(${answers.indexOf(right) + 1}번은 맞는 답이에요)`),
+        // "평균 확률"은 어려운 말이라 "얼마나 자신 있게 골랐는지"로 풀어 쓴다
+        aiLab.setText(aiLab.make('p', 'note'), `막대: {AI:이/가} 이 대답의 조각들을 얼마나 자신 있게 골랐는지 (조각마다 확률의 평균)${item.correct ? '' : `\n(${answers.indexOf(right) + 1}번은 맞는 답이에요)`}`),
       );
       const left = answers.findIndex((_, i) => !seen.has(i));
       more.replaceChildren(...(left >= 0 ? [aiLab.makeButton('btn choice', '다음 정답', () => show(left))] : []));

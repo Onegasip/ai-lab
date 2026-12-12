@@ -234,9 +234,11 @@ aiLab.widgets.wordHunt = (block) => {
         const row = aiLab.make('div', 'choice-row');
         row.append(aiLab.makeButton('btn choice', more ? '다음 문제' : '처음 문제부터 다시', () => start(more ? number + 1 : 0)));
         form.replaceWith(row);
+        giveUp.remove();
       };
 
       let tries = 0;
+      const giveUp = aiLab.makeButton('link-button', '정답 보기', () => finish(`숨은 단어는 **${answer}**${aiLab.josa(answer, '이었어요/였어요')}.`));
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const guess = input.value.trim();
@@ -244,6 +246,8 @@ aiLab.widgets.wordHunt = (block) => {
         input.value = '';
         input.focus({ preventScroll: true });
         if (guess === answer) return finish(`정답! 숨은 단어는 **${answer}**${aiLab.josa(answer, '이었어요/였어요')}.`);
+        // 지도에 없는 단어도 한 번 해 본 것으로 센다. 세 번 해 보면 입력창 아래 줄에 정답 보기 버튼이 나온다
+        if (++tries === 3) form.after(giveUp);
         const target = byWord.get(answer);
         const word = byWord.get(guess);
         if (!word) {
@@ -258,7 +262,6 @@ aiLab.widgets.wordHunt = (block) => {
         spot.classList.add(heat[0]);
         map.place();
         aiLab.setText(status, `"${guess}"${aiLab.josa(guess, '은/는')} **${heat[1]}.**`);
-        if (++tries === 3) form.append(aiLab.makeButton('link-button', '정답 보기', () => finish(`숨은 단어는 **${answer}**${aiLab.josa(answer, '이었어요/였어요')}.`)));
       });
       box.replaceChildren(map.box, status, form);
       map.place();

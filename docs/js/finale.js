@@ -38,6 +38,7 @@ aiLab.widgets.offlineTry = (block) => {
           : '인터넷이 끊겨도 {AI:은/는} 대답할 수 있어요!'));
       } catch (e) {
         console.error(e);
+        result.replaceChildren(aiLab.make('p', 'loading', '계산하다가 문제가 생겼어요. 다시 눌러 주세요.'));
       }
       ask.disabled = false;
     });
@@ -67,17 +68,30 @@ aiLab.widgets.flipCards = (block, setDone) => {
     list.append(card);
     return card;
   });
+  // 카드를 다 뒤집었으면 바로 다음으로 갈 수 있게 한다 (스스로 다 눌러 본 학생은 기다리지 않는다)
+  const openCard = (card) => {
+    card.classList.add('open');
+    // 뒤집힌 카드는 더 누를 것이 없으므로 버튼 표시를 지워 뒷면 글이 그대로 읽히게 한다
+    for (const name of ['tabindex', 'role', 'aria-label']) card.removeAttribute(name);
+    if (cards.every((c) => c.classList.contains('open'))) setDone(true);
+  };
   (async () => {
-    // 읽을 시간을 두고 하나씩 뒤집는다. 카드를 누르면 바로 뒤집힌다
-    for (const card of cards) card.addEventListener('click', () => card.classList.add('open'));
+    // 읽을 시간을 두고 하나씩 뒤집는다. 카드를 누르면(또는 Enter·Space) 바로 뒤집힌다
+    for (const card of cards) {
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `${cards.indexOf(card) + 1}번 카드 뒤집기`);
+      card.addEventListener('click', () => openCard(card));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(card); }
+      });
+    }
     const quick = aiLab.reducedMotion();
     for (const card of cards) {
       await aiLab.wait(quick ? 0 : 900);
       if (!list.isConnected) return;
-      card.classList.add('open');
+      openCard(card);
     }
-    await aiLab.wait(quick ? 0 : 600);
-    if (list.isConnected) setDone(true);
   })();
   return list;
 };
@@ -95,14 +109,32 @@ aiLab.widgets.freeLab = () => {
   tabs.setAttribute('role', 'tablist');
   const panel = aiLab.make('div', 'lab-panel');
   panel.setAttribute('role', 'tabpanel');
-  const buttons = TOOLS.map((tool) => {
+  panel.id = 'lab-panel';
+  const buttons = TOOLS.map((tool, i) => {
     const tab = aiLab.makeButton('lab-tab', tool.name, () => {
-      for (const other of buttons) other.setAttribute('aria-selected', String(other === tab));
+      // 고른 탭만 Tab 키로 들어갈 수 있게 하고, 나머지는 방향키로 옮겨 간다
+      for (const other of buttons) {
+        other.setAttribute('aria-selected', String(other === tab));
+        other.tabIndex = other === tab ? 0 : -1;
+      }
+      panel.setAttribute('aria-labelledby', tab.id);
       panel.replaceChildren(aiLab.setText(aiLab.make('p', 'text'), tool.idea), tool.make());
     });
     tab.setAttribute('role', 'tab');
+    tab.id = `lab-tab-${i}`;
+    tab.setAttribute('aria-controls', panel.id);
     tabs.append(tab);
     return tab;
+  });
+  // 왼쪽·오른쪽 방향키로 탭을 바꾼다
+  tabs.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    const now = buttons.indexOf(document.activeElement);
+    if (!step || now < 0) return;
+    e.preventDefault();
+    const next = buttons[(now + step + buttons.length) % buttons.length];
+    next.focus();
+    next.click();
   });
   box.append(tabs, panel);
   buttons[0].click();

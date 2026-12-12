@@ -38,6 +38,7 @@ const percent = () => received;
 
 // KoGPT2 본체 (약 126MB). 5장부터 쓴다
 const languageModel = () => once('languageModel', async () => {
+  received = 0; // 다시 받을 때는 0%부터 센다
   const { AutoModelForCausalLM } = await library();
   return AutoModelForCausalLM.from_pretrained(KOREAN, {
     dtype: 'q8',
@@ -50,14 +51,14 @@ const languageModel = () => once('languageModel', async () => {
 });
 
 // 뒤에서 조용히 미리 받는다. 작은 토크나이저를 먼저, 큰 본체를 나중에 받는다
+// 토크나이저 받기에 실패해도 본체는 이어서 받는다. 실패해도 실제로 쓰는 화면에서 다시 시도한다
 async function preload() {
-  try {
-    await tokenizers();
-    await languageModel();
-    console.log('KoGPT2 준비 완료 (WASM)');
-  } catch (e) {
-    // 여기서 실패해도 실제로 쓰는 화면에서 다시 시도한다
-    console.warn('미리 받기에 실패했습니다. 필요한 화면에서 다시 시도합니다.', e);
+  for (const [name, load] of [['토크나이저', tokenizers], ['KoGPT2', languageModel]]) {
+    try {
+      await load();
+    } catch (e) {
+      console.warn(`${name} 미리 받기에 실패했습니다. 필요한 화면에서 다시 시도합니다.`, e);
+    }
   }
 }
 

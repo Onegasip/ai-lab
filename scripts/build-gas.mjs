@@ -1,16 +1,19 @@
 // build-gas.mjs: docs/(원본)를 Apps Script용 src/로 변환한다.
-// 실행: npm run build:gas   (Node 기본 모듈만 사용, 추가 패키지 없음)
+// 실행: npm run build:gas   (Node 기본 모듈 + 그림 변환에만 test/의 sharp를 빌려 씀. 없어도 동작)
 //
 // 변환 규칙
 //   docs/css/이름.css   → src/style_이름.html   (<style>로 감쌈)
 //   docs/js/이름.js     → src/script_이름.html  (<script>로 감쌈, index.html에 적힌 속성 유지)
 //   docs/data/이름.json → src/data_이름.html    (<script type="application/json" id="data-이름">)
+//   docs/img/이름.png   → src/img_이름.html     (webp data URI, <script type="application/json" id="img-이름.png">)
+//                         scenes.json에서 쓰는 그림만 넣는다
 //   docs/index.html     → src/index.html        (<link>, <script src>를 <?!= include('...') ?>로 바꿈)
 //   + Code.gs, appsscript.json 생성
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 // ── 설정 ─────────────────────────────────────────────
 // 웹앱 접근 권한. 배포 당일에 바꾼다.
@@ -109,9 +112,35 @@ const dataIncludes = listFiles(path.join(DOCS, 'data'), '.json').map((f) => {
   return `<?!= include('${name}') ?>`;
 });
 
+// ── 5-1. 그림 → 페이지 안에 넣을 data URI 조각 ─────────
+// Apps Script에는 그림 파일을 올릴 수 없으므로, 장면(scenes.json)에서 쓰는 그림만 글자(base64)로 바꿔 페이지에 넣는다.
+// 용량을 줄이려고 webp로 바꾼 사본을 넣는다. docs/img/의 원본은 건드리지 않는다.
+// webp 변환에는 test/ 폴더에 이미 설치된 sharp를 빌려 쓴다. 없으면 PNG 그대로 넣는다 (용량이 약 6배 커진다).
+const sharp = (() => {
+  try {
+    return createRequire(path.join(ROOT, 'test', 'package.json'))('sharp');
+  } catch {
+    console.warn('  경고: sharp를 찾지 못해 그림을 PNG 그대로 넣습니다. (cd test && npm install 후 다시 실행하면 webp로 줄어듭니다)');
+    return null;
+  }
+})();
+const WEBP_QUALITY = 75; // webp 화질 (0~100). 낮을수록 작아진다
+const usedImages = [...new Set(read(path.join(DOCS, 'data', 'scenes.json')).match(/[\w-]+\.(png|jpe?g|webp)/gi) ?? [])].sort();
+const imageIncludes = [];
+for (const file of usedImages) {
+  const src = path.join(DOCS, 'img', file);
+  if (!fs.existsSync(src)) throw new Error(`scenes.json이 가리키는 그림이 없습니다: docs/img/${file}`);
+  const bytes = sharp ? await sharp(src).webp({ quality: WEBP_QUALITY }).toBuffer() : fs.readFileSync(src);
+  const mime = sharp ? 'image/webp' : `image/${path.extname(file).slice(1).replace('jpg', 'jpeg')}`;
+  const name = `img_${safeName(path.basename(file, path.extname(file)))}`;
+  // id는 main.js의 getImage()가 찾는 이름(img-원래 파일 이름)과 같아야 한다
+  write(`${name}.html`, `${HTML_NOTICE}\n<!-- 원본: docs/img/${file} -->\n<script type="application/json" id="img-${file}">"data:${mime};base64,${bytes.toString('base64')}"</script>\n`);
+  imageIncludes.push(`<?!= include('${name}') ?>`);
+}
+
 // ── 6. index.html 마무리 ─────────────────────────────
-// </head> 바로 앞에: 링크를 iframe 밖(전체 창)에서 열게 하는 <base target="_top"> + 데이터 include
-const headExtra = ['<!-- Apps Script 전용으로 build-gas가 추가한 부분 -->', '<base target="_top">', ...dataIncludes]
+// </head> 바로 앞에: 링크를 iframe 밖(전체 창)에서 열게 하는 <base target="_top"> + 데이터·그림 include
+const headExtra = ['<!-- Apps Script 전용으로 build-gas가 추가한 부분 -->', '<base target="_top">', ...dataIncludes, ...imageIncludes]
   .map((s) => `  ${s}\n  `).join('');
 index = index.replace(/<\/head>/i, `${headExtra}</head>`);
 // 안내 주석은 <!DOCTYPE html> 바로 다음 줄에 넣는다
@@ -158,5 +187,18 @@ const manifest = {
   },
 };
 write('appsscript.json', JSON.stringify(manifest, null, 2) + '\n');
+
+// ── 9. 용량 확인 ─────────────────────────────────────
+// Apps Script는 공식 크기 제한이 문서에 없지만, 프로젝트 약 10MB·파일 하나 약 5MB 근처에서 올리기에 실패했다는 보고가 있다.
+// 넉넉하게 아래 값을 넘으면 멈춘다 (넘으면 그림 화질을 낮추거나 다른 방법을 찾는다)
+const LIMIT_TOTAL = 5 * 1024 * 1024; // src/ 전체
+const LIMIT_FILE = 2 * 1024 * 1024;  // 파일 하나
+const sizes = fs.readdirSync(SRC).map((f) => [f, fs.statSync(path.join(SRC, f)).size]).sort((a, b) => b[1] - a[1]);
+const total = sizes.reduce((sum, [, size]) => sum + size, 0);
+const kb = (n) => `${(n / 1024).toFixed(0)}KB`;
+console.log(`용량: src/ 전체 ${kb(total)} (파일 ${sizes.length}개), 가장 큰 파일 ${sizes[0][0]} ${kb(sizes[0][1])}`);
+if (total > LIMIT_TOTAL || sizes[0][1] > LIMIT_FILE) {
+  throw new Error(`용량이 너무 큽니다 (기준: 전체 ${kb(LIMIT_TOTAL)}, 파일 하나 ${kb(LIMIT_FILE)}). 푸시하지 마세요.`);
+}
 
 console.log('완료했습니다.');

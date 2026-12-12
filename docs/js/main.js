@@ -11,7 +11,8 @@ const CONFIG = {
   AI_NAME: '말랑',
   // 그림 폴더. 일반 웹에서는 같은 사이트의 img/를 쓴다
   IMG_BASE: 'img/',
-  // Apps Script에는 그림 파일을 올릴 수 없어서 GitHub Pages에 올린 그림을 불러온다
+  // Apps Script에는 그림 파일을 올릴 수 없어서 build-gas가 그림을 페이지 안에 넣는다 (getImage 참고).
+  // 페이지 안에 없는 그림만 아래 GitHub Pages 주소에서 불러온다 (Pages를 올린 뒤에만 보인다)
   IMG_BASE_APPS_SCRIPT: 'https://onegasip.github.io/ai-lab/img/',
 };
 
@@ -164,7 +165,9 @@ function getImage(file) {
   const old = images.get(file);
   if (!old || (old.complete && !old.naturalWidth)) { // 처음이거나, 전에 받기에 실패한 그림
     const img = make('img');
-    img.src = (isAppsScript() ? CONFIG.IMG_BASE_APPS_SCRIPT : CONFIG.IMG_BASE) + file;
+    // Apps Script: build-gas가 페이지 안에 넣어 둔 그림(data URI)이 있으면 그것을 쓴다
+    const embedded = document.getElementById(`img-${file}`);
+    img.src = embedded ? JSON.parse(embedded.textContent) : (isAppsScript() ? CONFIG.IMG_BASE_APPS_SCRIPT : CONFIG.IMG_BASE) + file;
     images.set(file, img);
   }
   return images.get(file);

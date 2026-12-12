@@ -478,16 +478,17 @@ async function turnPage(target) {
 
 // 챕터가 바뀔 때: 색깔 막이 화면을 덮고 챕터 제목을 보여 준 뒤 걷힌다
 // (시간은 style.css의 .curtain 애니메이션 길이와 맞춘다)
-async function turnChapter(target) {
+// covered: 처음 열 때처럼 덮는 움직임 없이, 이미 덮인 막에서 시작한다
+async function turnChapter(target, { covered = false } = {}) {
   curtain.style.setProperty('--color', `var(--piece-${target.c % 6 + 1})`);
-  curtain.className = 'curtain closing';
+  curtain.className = covered ? 'curtain covered' : 'curtain closing';
   curtain.hidden = false;
   curtain.replaceChildren(
     make('p', 'curtain-number', `${target.c + 1}장`),
     make('p', 'curtain-title', chapters[target.c].title),
   );
   try {
-    await wait(1500);   // 덮기 0.45초 + 제목 읽는 시간
+    await wait(covered ? 1200 : 1500);   // (덮기 0.45초 +) 제목 읽는 시간
     show(target);
     curtain.className = 'curtain opening';
     await wait(450);    // 걷히기
@@ -516,9 +517,20 @@ Object.assign(aiLab, { CONFIG, isAppsScript, loadData, josa, fillName, setText, 
 
 try {
   chapters = (await loadData('scenes')).chapters;
+  const first = { c: 0, p: 0 };
   visited.add(0);
-  renderDots();
-  renderPage();
+  renderDots(); // 막이 덮인 동안에도 아래 챕터 띠가 비어 보이지 않게 먼저 그린다
+  if (reducedMotion()) {
+    show(first);
+  } else {
+    // 처음 열 때도 다른 장으로 넘어갈 때처럼 1장 제목 막을 보여 준 뒤 걷는다
+    moving = true;
+    try {
+      await turnChapter(first, { covered: true });
+    } finally {
+      moving = false;
+    }
+  }
 } catch (e) {
   console.error(e);
   stage.replaceChildren(make('p', 'text', '화면을 불러오지 못했어요. 새로고침해 주세요.'));

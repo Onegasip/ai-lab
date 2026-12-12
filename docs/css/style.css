@@ -341,6 +341,9 @@ button, input { font: inherit; color: inherit; }
 /* 막이 덮인 다음 번호와 제목이 차례로 떠오른다 */
 .closing .curtain-number { animation: rise 0.35s 0.3s ease both; }
 .closing .curtain-title { animation: rise 0.35s 0.42s ease both; }
+/* 처음 열 때(covered): 막은 이미 덮여 있고 번호와 제목만 떠오른다 */
+.covered .curtain-number { animation: rise 0.35s 0.1s ease both; }
+.covered .curtain-title { animation: rise 0.35s 0.22s ease both; }
 
 /* ── 챕터 동그라미 ── */
 .dots { flex: none; height: var(--bar-height); display: flex; justify-content: center; align-items: center; background: var(--bar); }

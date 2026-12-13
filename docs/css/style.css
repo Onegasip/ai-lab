@@ -109,6 +109,23 @@ button, input { font: inherit; color: inherit; }
 .big { font-size: var(--size-big); font-weight: bold; line-height: 1.35; }
 .reply { font-weight: bold; }
 .loading { color: var(--ink-soft); }
+/* 짧은 안내 상자 (notice 블록): 지나치지 않게 테두리와 배경을 두되, 본문보다 한 단계 작게 */
+.notice {
+  margin: 0;
+  max-width: 30rem;
+  padding: 0.45em 1em;
+  border: 2px solid var(--ink);
+  border-radius: 0.8rem;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 0.95rem;        /* 휴대폰에서도 15px 넘게 읽힌다 */
+  line-height: 1.5;
+  text-align: center;
+  white-space: pre-line;     /* 데이터의 줄바꿈(\n)을 그대로 보여 준다 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
 
 /* ── 그림 ── */
 .page > .picture {

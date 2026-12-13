@@ -3,7 +3,7 @@
     "장면 데이터. main.js의 장면 엔진이 읽어서 화면을 그린다. 장마다 pages에 페이지를 추가하면 된다.",
     "페이지: { id, blocks: [블록...], next: '버튼 이름', onNext: 'preload'(선택) }",
     "블록은 위에서부터 차례로 나온다. 학생이 눌러야 하는 블록(choices, chat, button, widget)을 끝내야 그 아래 블록과 next 버튼이 나온다.",
-    "블록 종류: title, text, big, say(말풍선), credit(출처), image, cards, compareTable, choices, chat, button, widget",
+    "블록 종류: title, text, big, say(말풍선), credit(출처), notice(꼭 알릴 안내 상자), image, cards, compareTable, choices, chat, button, widget",
     "글자 규칙: {AI} = AI 이름, {AI:은/는} = 이름 + 받침에 맞는 조사, **글자** = 굵게, \\n = 줄바꿈"
   ],
   "chapters": [
@@ -15,7 +15,8 @@
           "blocks": [
             { "type": "image", "file": "ch1-title.png", "desc": "말풍선이 떠다니는 가운데 {AI:이/가} 손을 흔드는 모습" },
             { "type": "title", "text": "AI의 대화법" },
-            { "type": "text", "text": "요즘 AI들은 사람과 대화가 잘 통해요. 그런데 AI는 어떻게 우리의 말을 이해하고 답하는 걸까요? AI도 사람과 같은 방식으로 말을 이해하는 걸까요?" }
+            { "type": "text", "text": "요즘 AI들은 사람과 대화가 잘 통해요. 그런데 AI는 어떻게 우리의 말을 이해하고 답하는 걸까요? AI도 사람과 같은 방식으로 말을 이해하는 걸까요?" },
+            { "type": "notice", "text": "이 체험은 AI를 기기에 내려받아 실행해요.\n(약 150MB, 와이파이 권장)" }
           ],
           "next": "알아보러 가기",
           "onNext": "preload"
@@ -525,7 +526,7 @@
           "id": "8-2",
           "blocks": [
             { "type": "image", "file": "ch8-inside.png", "desc": "노트북 화면 안에서 열심히 일하는 {AI}" },
-            { "type": "text", "text": "{AI:은/는} 지금 **여러분의 컴퓨터 안에서** 계산하고 있었어요. 사실 처음 '알아보러 가기'를 누른 순간부터, {AI}의 머릿속(모델 파일)을 여러분 컴퓨터로 몰래 내려받고 있었어요. 그래서 여러분이 입력한 말은 컴퓨터 밖으로 나가지 않았어요." },
+            { "type": "text", "text": "{AI:은/는} 지금까지 **여러분의 컴퓨터 안에서** 계산하고 있었어요. 체험을 시작할 때 받아 둔 {AI}의 머릿속(모델 파일)으로요. 그래서 여러분이 입력한 말은 컴퓨터 밖으로 나가지 않았어요." },
             {
               "type": "widget", "name": "offlineTry", "optional": true,
               "openLabel": "와이파이를 꺼도 대답할까?",

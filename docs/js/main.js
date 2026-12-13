@@ -198,6 +198,8 @@ const BLOCKS = {
   say: (b) => setText(make('p', 'bubble ai say'), b.text),
   // 화면 아래 작은 글씨 (출처 표기)
   credit: (b) => setText(make('p', 'credit'), b.text),
+  // 꼭 알려야 하는 짧은 안내 (예: 내려받기 용량). 테두리 있는 작은 상자로 보여 준다
+  notice: (b) => setText(make('p', 'notice'), b.text),
 
   // 그림. 파일이 없으면 점선 상자에 파일 이름과 설명을 보여 준다
   image(b) {

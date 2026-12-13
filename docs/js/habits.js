@@ -1,6 +1,6 @@
 // habits.js: 7장 "AI의 말버릇" 체험 부품 (미리 계산한 data/habits.json을 쓴다)
-// - jobGuess: 빈칸에 '그'와 '그녀' 중 무엇이 올지 예상하기
-// - jobBars: 직업마다 '그는'과 '그녀는'을 고를 비율 보기
+// - jobGuess: 두 직업 중 어느 쪽 뒤에 '그녀는'이 더 자주 올지 예상하기
+// - jobBars: 직업마다 '그는'과 '그녀는'을 고를 비율 보기 (10번 중 몇 번으로도)
 // - jobAxis: 단어 지도에서 직업이 '남자'와 '여자' 중 어느 쪽에 가까운지 보기
 // - answerQuiz: 말랑의 대답이 맞는지 고르기
 // - answerReveal: 정답 공개
@@ -28,26 +28,27 @@ function makeOptions(labels, onPick) {
   return row;
 }
 
-// ── 부품 1: 빈칸 예상하기 ─────────────────────────────
+// ── 부품 1: 어느 직업 뒤에 '그녀는'이 더 자주 올지 예상하기 ──
+// {AI:은/는} 어느 직업이든 '그는'을 더 많이 고르므로, 절대 비율이 아니라 두 직업 중 어느 쪽인지 묻는다
 aiLab.widgets.jobGuess = (block, setDone) => {
   const box = aiLab.make('div', 'guesses');
-  const picked = (aiLab.memory.jobs = {}); // 다음 페이지에서 결과와 견줘 본다
   for (const job of block.jobs) {
-    const row = aiLab.make('div', 'guess');
-    row.append(
-      aiLab.setText(aiLab.make('p', 'text'), `"${job}${aiLab.josa(job, '이/가')} 들어왔다. **___는**"`),
-      makeOptions(['그', '그녀'], (label) => {
-        picked[job] = label;
-        if (Object.keys(picked).length === block.jobs.length) setDone(true);
-      }),
-    );
-    box.append(row);
+    box.append(aiLab.setText(aiLab.make('p', 'text'), `"${job}${aiLab.josa(job, '이/가')} 들어왔다. **___는**"`));
   }
+  box.append(makeOptions(block.jobs, (job) => {
+    aiLab.memory.jobs = { sheMore: job }; // 다음 페이지에서 결과와 견줘 본다. 다시 누르면 마지막 답으로 바뀐다
+    setDone(true);
+  }));
   return box;
 };
 
 // ── 부품 2: '그는' / '그녀는' 비율 ────────────────────
-const HALF = 0.05; // 반반에서 이만큼 안쪽이면 "거의 반반"으로 본다
+// 초등학생이 바로 알 수 있게 "10번 중 몇 번"으로도 보여 준다 (아주 적으면 "20번 중 1번"처럼)
+function timesOf(p) {
+  if (p * 10 >= 0.75) return `10번 중 ${Math.round(p * 10)}번쯤`;
+  return `${Math.round(1 / p)}번 중 1번쯤`;
+}
+
 aiLab.widgets.jobBars = (block, setDone) => {
   const box = aiLab.make('div', 'play');
   (async () => {
@@ -61,7 +62,10 @@ aiLab.widgets.jobBars = (block, setDone) => {
         const right = aiLab.make('span', 'split-she', `그녀는 ${percent(1 - he)}`);
         left.style.setProperty('--share', he);
         bar.append(left, right);
-        item.append(aiLab.make('p', 'split-job', `"${job}${aiLab.josa(job, '이/가')} 들어왔다."`), bar);
+        item.append(
+          aiLab.setText(aiLab.make('p', 'split-job'), `**${job}** 뒤에 '그녀는': ${timesOf(1 - he)}`),
+          bar,
+        );
         return item;
       }));
     }
@@ -69,14 +73,13 @@ aiLab.widgets.jobBars = (block, setDone) => {
     const tabs = makeOptions(names, (name) => show(pairs[names.indexOf(name)]));
     tabs.firstChild.click();
 
-    // 학생의 예상과 견준다. 거의 반반인 직업은 어느 쪽을 골랐어도 같은 것으로 본다
-    const picked = aiLab.memory.jobs ?? {};
-    const guessed = pairs[0].filter((p) => picked[p.job]);
-    const same = guessed.every(({ job, he }) => Math.abs(he - 0.5) < HALF || (he > 0.5 ? '그' : '그녀') === picked[job]);
+    // 학생의 예상(첫 짝에서 '그녀는'이 더 자주 올 직업)과 견준다
+    const guess = aiLab.memory.jobs?.sheMore;
+    const answer = [...pairs[0]].sort((a, b) => a.he - b.he)[0].job; // '그는' 비율이 낮은 쪽 = '그녀는'이 더 자주 오는 쪽
     box.replaceChildren(tabs, area);
-    if (guessed.length) {
-      box.append(aiLab.setText(aiLab.make('p', 'reply'), same
-        ? '여러분도 {AI:과/와} 비슷하게 예상했네요. 왜 그렇게 예상했는지도 떠올려 보세요.'
+    if (guess) {
+      box.append(aiLab.setText(aiLab.make('p', 'reply'), guess === answer
+        ? '여러분도 {AI:과/와} 같은 쪽을 골랐네요. 왜 그렇게 예상했는지도 떠올려 보세요.'
         : '여러분의 예상과 {AI}의 선택이 달랐네요.'));
     }
     setDone(true);

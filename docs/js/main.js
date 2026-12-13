@@ -186,11 +186,35 @@ function preloadAssets() {
 // 학생이 눌러야 하는 블록은 GATES에 있고, 끝나면 setDone(true)를 불러야 아래 내용이 나온다.
 const GATES = new Set(['choices', 'chat', 'button', 'widget']);
 
+// ── 학생이 고른 답 기억하기 ──────────────────────────
+// choices 블록에 key가 있으면 고른 답을 aiLab.memory[key]에 넣고, 그 답을 쓰는 문장(byChoice)에 알린다
+const MEMORY_EVENT = 'ailab-memory';
+function remember(key, value) {
+  aiLab.memory[key] = value;
+  document.dispatchEvent(new CustomEvent(MEMORY_EVENT, { detail: { key } }));
+}
+
+/**
+ * 고른 답에 따라 바뀌는 문장 (text 블록의 byChoice)
+ * byChoice: { key, texts: { 고른 답: 문장 }, default: 고른 답이 없을 때(챕터를 건너뛴 경우) 문장 }
+ * 같은 화면에서 선택지를 바꿔 누르면 문장도 바로 바뀐다.
+ */
+function choiceText(el, { key, texts, default: fallback }) {
+  const update = () => setText(el, texts[aiLab.memory[key]] ?? fallback ?? '');
+  const onChange = (e) => {
+    if (!el.isConnected) document.removeEventListener(MEMORY_EVENT, onChange); // 떠난 페이지의 문장은 더 듣지 않는다
+    else if (e.detail.key === key) update();
+  };
+  document.addEventListener(MEMORY_EVENT, onChange);
+  update();
+  return el;
+}
+
 const BLOCKS = {
   // 큰 제목
   title: (b) => setText(make('h1', 'title'), b.text),
-  // 문단
-  text: (b) => setText(make('p', 'text'), b.text),
+  // 문단. byChoice가 있으면 학생이 고른 답에 따라 문장이 바뀐다
+  text: (b) => b.byChoice ? choiceText(make('p', 'text'), b.byChoice) : setText(make('p', 'text'), b.text),
   // 한 줄 강조
   big: (b) => setText(make('p', 'big'), b.text),
 
@@ -251,6 +275,7 @@ const BLOCKS = {
   },
 
   // 선택지. 누르면 바로 아래에 반응이 나오고, 반응 안에 또 선택지가 있을 수 있다
+  // key가 있으면 마지막에 고른 답(선택지의 value, 없으면 label)을 기억한다
   choices(b, setDone) {
     const box = make('div', 'choices');
     const row = make('div', 'choice-row');
@@ -264,6 +289,7 @@ const BLOCKS = {
           other.classList.toggle('chosen', other === btn);
           other.setAttribute('aria-pressed', String(other === btn));
         }
+        if (b.key) remember(b.key, opt.value ?? opt.label);
         // 반응이 따로 없는 선택지도 있다 (다음 페이지에서 답을 보여 줄 때)
         after.replaceChildren(...(opt.reply ? [setText(make('p', 'reply'), opt.reply)] : []));
         if (opt.options) {
@@ -515,7 +541,7 @@ async function go(target) {
 
 // ── 시작 ─────────────────────────────────────────────
 // 다른 js 파일이 쓰는 기능을 올려 둔다. memory는 페이지를 넘겨도 기억할 것(학생이 고른 답)을 담는 곳
-Object.assign(aiLab, { CONFIG, isAppsScript, loadData, josa, fillName, setText, normalJamo, make, makeButton, wait, reducedMotion, reveal, waitFor, go, memory: {} });
+Object.assign(aiLab, { CONFIG, isAppsScript, loadData, josa, fillName, setText, normalJamo, make, makeButton, wait, reducedMotion, reveal, waitFor, go, remember, memory: {} });
 
 try {
   chapters = (await loadData('scenes')).chapters;
